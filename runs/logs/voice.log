@@ -1,0 +1,139 @@
+[0;93m2026-12-02 09:15:42.290749072 [W:onnxruntime:Default, device_discovery.cc:95 GetPciBusId] Skipping pci_bus_id for PCI path at "/sys/devices/LNXSYSTM:00/LNXSYBUS:00/ACPI0004:00/MSFT1000:00/5620e0c7-8062-4dce-aeb7-520c7ef76171" because filename "5620e0c7-8062-4dce-aeb7-520c7ef76171" did not match expected pattern of [0-9a-f]+:[0-9a-f]+:[0-9a-f]+[.][0-9a-f]+[m
+metrics_collected is deprecated. Use session_usage_updated for usage tracking and ChatMessage.metrics for per-turn latency.
+Fetching 5 files:   0%|          | 0/5 [00:00<?, ?it/s]Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+Fetching 5 files:  20%|██        | 1/5 [00:00<00:00,  6.81it/s]Fetching 5 files: 100%|██████████| 5/5 [00:01<00:00,  4.71it/s]Fetching 5 files: 100%|██████████| 5/5 [00:01<00:00,  4.80it/s]
+/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/jwt/api_jwt.py:149: InsecureKeyLengthWarning: The HMAC key is 6 bytes long, which is below the minimum recommended length of 32 bytes for SHA256. See RFC 7518 Section 3.2.
+  return self._jws.encode(
+WARNING:livekit.agents:preemptive generation invalidated after `on_user_turn_completed` because the transcript, chat context, tools, or tool choice changed
+{"persona": "hush", "kind": "warmup", "said": "Hi there.", "gap_s": 3.013, "heard": "Hi there!", "reply": "Hi, Sam. I'm here whenever you need me.", "interrupted": false, "tools": [], "memories": ["Goes by Sam", "Keeps the volume around twenty-five", "Loves late-night jazz piano, Bill Evans especially"], "recall_ms": 45.9, "eou_s": 1.3160123825073242, "stt_s": 1.3133249282836914, "recall_s": 0.04599087700000837, "llm_ttft_s": 0.9177270359999739, "tts_ttfb_s": 0.18793364999999085, "prompt_tokens": 1303, "cached_tokens": 0, "violations": []}
+WARNING:livekit.agents:preemptive generation invalidated after `on_user_turn_completed` because the transcript, chat context, tools, or tool choice changed
+{"persona": "hush", "kind": "action", "said": "Turn on noise cancelling, please.", "gap_s": 3.496, "heard": "Turn on noise canceling please.", "reply": "Noise cancelling is on. The world can wait a while.", "interrupted": false, "tools": ["set_noise_mode"], "memories": ["Goes by Sam", "Keeps the volume around twenty-five", "Loves late-night jazz piano, Bill Evans especially"], "recall_ms": 33.7, "eou_s": 1.3075478076934814, "stt_s": 1.3056318759918213, "recall_s": 0.03374474999998256, "llm_ttft_s": 0.9917750120000051, "tts_ttfb_s": 0.0914723270000195, "prompt_tokens": 1396, "cached_tokens": 1163, "violations": [], "tool_ok": true}
+WARNING:livekit.agents:preemptive generation invalidated after `on_user_turn_completed` because the transcript, chat context, tools, or tool choice changed
+{"persona": "hush", "kind": "memory", "said": "Play something I'd like.", "gap_s": 3.965, "heard": "Play something I'd like.", "reply": "Playing. I can only resume whatever's queued, so if it isn't Bill Evans, queue him on your phone. He suits a quiet room.", "interrupted": false, "tools": ["play_pause"], "memories": ["Goes by Sam", "Keeps the volume around twenty-five", "Loves late-night jazz piano, Bill Evans especially"], "recall_ms": 34.8, "eou_s": 1.3017284870147705, "stt_s": 1.2993841171264648, "recall_s": 0.0349347009999974, "llm_ttft_s": 0.8258237469999585, "tts_ttfb_s": 0.3482099110000263, "prompt_tokens": 1547, "cached_tokens": 1450, "violations": [], "memory_ok": true}
+WARNING:livekit.agents:preemptive generation invalidated after `on_user_turn_completed` because the transcript, chat context, tools, or tool choice changed
+{"persona": "hush", "kind": "action", "said": "How much battery do I have left?", "gap_s": 3.598, "heard": "How much battery do I have left?", "reply": "I checked, but the battery reading came back empty. Give me a moment and ask again.", "interrupted": false, "tools": ["battery_status"], "memories": ["Goes by Sam", "Keeps the volume around twenty-five", "Has a sister's wedding on June fourteenth and needs a guest outfit"], "recall_ms": 33.9, "eou_s": 1.3151798248291016, "stt_s": 1.3134126663208008, "recall_s": 0.033972380000022895, "llm_ttft_s": 0.6192521909999869, "tts_ttfb_s": 0.16717826000001423, "prompt_tokens": 1705, "cached_tokens": 1574, "violations": [], "tool_ok": true}
+WARNING:livekit.agents:preemptive generation invalidated after `on_user_turn_completed` because the transcript, chat context, tools, or tool choice changed
+{"persona": "hush", "kind": "bargein", "said": "Tell me a little about why quiet helps people focus.", "gap_s": 3.456, "barge_in_stop_s": 0.735, "heard": "Tell me a little about why quiet helps people focus.", "reply": "Your brain keeps noticing background sounds, especially", "interrupted": true, "tools": [], "memories": ["Goes by Sam", "Keeps the volume around twenty-five", "Loves late-night jazz piano, Bill Evans especially"], "recall_ms": 39.5, "eou_s": 1.3614485263824463, "stt_s": 1.3593921661376953, "recall_s": 0.0395589629999904, "llm_ttft_s": 0.748205506999966, "tts_ttfb_s": 0.3449397599999884, "prompt_tokens": 1846, "cached_tokens": 1732}
+WARNING:livekit.agents:preemptive generation invalidated after `on_user_turn_completed` because the transcript, chat context, tools, or tool choice changed
+{"persona": "hush", "kind": "chat", "said": "Thanks, that's all for now.", "gap_s": 2.703, "heard": "Thanks, that's all for now.", "reply": "Anytime, Sam. Enjoy the quiet.", "interrupted": false, "tools": [], "memories": ["Goes by Sam", "Keeps the volume around twenty-five", "Has a sister's wedding on June fourteenth and needs a guest outfit"], "recall_ms": 34.3, "eou_s": 1.338193416595459, "stt_s": 1.336303472518921, "recall_s": 0.0343413049999981, "llm_ttft_s": 0.4544976309999811, "tts_ttfb_s": 0.04940324699998655, "prompt_tokens": 1943, "cached_tokens": 1764, "violations": []}
+WARNING:livekit:livekit_ffi::room_apis::server:279:livekit_ffi::room_apis::server - Attempted to drop unknown FFI handle: 46
+WARNING:livekit.agents:metrics_collected is deprecated. Use session_usage_updated for usage tracking and ChatMessage.metrics for per-turn latency.
+WARNING:livekit.agents:preemptive generation invalidated after `on_user_turn_completed` because the transcript, chat context, tools, or tool choice changed
+{"persona": "lark", "kind": "warmup", "said": "Hey you.", "gap_s": 2.814, "heard": "Hey", "reply": "Hey yourself, Sam. I'm all ears and opinions. What are we doing today?", "interrupted": false, "tools": [], "memories": ["Goes by Sam", "Loves late-night jazz piano, Bill Evans especially", "Has a sister's wedding on June fourteenth and needs a guest outfit"], "recall_ms": 36.3, "eou_s": 1.2738783359527588, "stt_s": 1.2719080448150635, "recall_s": 0.036440507999941474, "llm_ttft_s": 0.5019063600000209, "tts_ttfb_s": 0.27481692399999247, "prompt_tokens": 1250, "cached_tokens": 0, "violations": []}
+WARNING:livekit.agents:preemptive generation invalidated after `on_user_turn_completed` because the transcript, chat context, tools, or tool choice changed
+{"persona": "lark", "kind": "memory", "said": "What should I wear to the wedding?", "gap_s": 3.099, "heard": "What should I wear to the wedding?", "reply": "Your sister's big day? Deep green, darling. Something silky and fluid, with gold earrings and nude sandals. Is the dress code garden party or black tie?", "interrupted": false, "tools": [], "memories": ["Goes by Sam", "Has a sister's wedding on June fourteenth and needs a guest outfit", "Wears deep green; never yellow"], "recall_ms": 41.2, "eou_s": 1.3506324291229248, "stt_s": 1.3483655452728271, "recall_s": 0.04128095199996551, "llm_ttft_s": 0.8989953869998999, "tts_ttfb_s": 0.1142899619999298, "prompt_tokens": 1356, "cached_tokens": 1100, "violations": [], "memory_ok": true}
+WARNING:livekit.agents:preemptive generation invalidated after `on_user_turn_completed` because the transcript, chat context, tools, or tool choice changed
+{"persona": "lark", "kind": "action", "said": "Will it rain this afternoon?", "gap_s": 3.996, "heard": "We'll it rain this afternoon.", "reply": "The forecast came back empty on me. Rude. Squeeze me in a minute and I'll ask again, or pack an umbrella just to be safe.", "interrupted": false, "tools": ["weather"], "memories": ["Goes by Sam", "Has a sister's wedding on June fourteenth and needs a guest outfit", "Loves late-night jazz piano, Bill Evans especially"], "recall_ms": 33.6, "eou_s": 1.3493990898132324, "stt_s": 1.3335950374603271, "recall_s": 0.03366534299993873, "llm_ttft_s": 0.6386210460000257, "tts_ttfb_s": 0.19298074799996812, "prompt_tokens": 1495, "cached_tokens": 1277, "violations": [], "tool_ok": true}
+WARNING:livekit.agents:preemptive generation invalidated after `on_user_turn_completed` because the transcript, chat context, tools, or tool choice changed
+{"persona": "lark", "kind": "action", "said": "Save this look, the green slip dress with gold hoops.", "gap_s": 4.495, "heard": "Say this look, the green slip dress with gold hoops.", "reply": "Saved: the green slip dress with gold hoops. Pure sister's wedding magic. Add nude sandals and you're finished.", "interrupted": false, "tools": ["save_look"], "memories": ["Goes by Sam", "Wears deep green; never yellow", "Has a sister's wedding on June fourteenth and needs a guest outfit"], "recall_ms": 38.0, "eou_s": 1.3945505619049072, "stt_s": 1.392512321472168, "recall_s": 0.03808503700008714, "llm_ttft_s": 0.9675585690000617, "tts_ttfb_s": 0.22634722399993734, "prompt_tokens": 1659, "cached_tokens": 1520, "violations": [], "tool_ok": true}
+WARNING:livekit.agents:preemptive generation invalidated after `on_user_turn_completed` because the transcript, chat context, tools, or tool choice changed
+{"persona": "lark", "kind": "bargein", "said": "Talk me through how to build a capsule wardrobe for autumn.", "gap_s": 3.148, "barge_in_stop_s": 0.653, "heard": "Talk me through how to build a capsule wardrobe for autumn.", "reply": "Start with deep green, camel, and cream. Add", "interrupted": true, "tools": [], "memories": ["Goes by Sam", "Has a sister's wedding on June fourteenth and needs a guest outfit", "Wears deep green; never yellow"], "recall_ms": 34.1, "eou_s": 1.4083054065704346, "stt_s": 1.406299352645874, "recall_s": 0.034270397999989655, "llm_ttft_s": 0.7433890170000268, "tts_ttfb_s": 0.18813537999994878, "prompt_tokens": 1856, "cached_tokens": 1718}
+WARNING:livekit.agents:preemptive generation invalidated after `on_user_turn_completed` because the transcript, chat context, tools, or tool choice changed
+{"persona": "lark", "kind": "chat", "said": "You're the best, bye for now.", "gap_s": 3.255, "heard": "You're the best. Bye for now.", "reply": "I know. Bye, Sam. Go be fabulous.", "interrupted": false, "tools": [], "memories": ["Goes by Sam", "Has a sister's wedding on June fourteenth and needs a guest outfit", "Loves late-night jazz piano, Bill Evans especially"], "recall_ms": 36.3, "eou_s": 1.3591184616088867, "stt_s": 1.3572659492492676, "recall_s": 0.03643938499999422, "llm_ttft_s": 0.7152047979999452, "tts_ttfb_s": 0.3017197189999479, "prompt_tokens": 1950, "cached_tokens": 1766, "violations": []}
+WARNING:livekit:livekit_ffi::room_apis::server:279:livekit_ffi::room_apis::server - Attempted to drop unknown FFI handle: 86451
+WARNING:livekit.agents:metrics_collected is deprecated. Use session_usage_updated for usage tracking and ChatMessage.metrics for per-turn latency.
+WARNING:livekit.agents:preemptive generation invalidated after `on_user_turn_completed` because the transcript, chat context, tools, or tool choice changed
+{"persona": "moss", "kind": "warmup", "said": "Hello, little puck.", "gap_s": 3.795, "heard": "Hello, Little Park.", "reply": "Hello, Sam. Moss here, listening. Are you out in Little Park right now? If something small caught your eye, tell me about it, or turn it over and tell me what's underneath.", "interrupted": false, "tools": [], "memories": ["Goes by Sam", "Walks the Hollow Creek loop most Sundays", "Loves late-night jazz piano, Bill Evans especially"], "recall_ms": 48.7, "eou_s": 1.3191547393798828, "stt_s": 1.3168346881866455, "recall_s": 0.048836387999926956, "llm_ttft_s": 1.53678675499998, "tts_ttfb_s": 0.2760149089999686, "prompt_tokens": 2074, "cached_tokens": 0, "violations": []}
+WARNING:livekit.agents:preemptive generation invalidated after `on_user_turn_completed` because the transcript, chat context, tools, or tool choice changed
+{"persona": "moss", "kind": "memory", "said": "How do I make a spore print?", "gap_s": 3.474, "heard": "How do I make a spore print?", "reply": "Cut off the cap and lay it gills down on paper, half white, half black. Cover it with a bowl and wait a few hours. The color of the dust is your clue. What mushroom are you trying?", "interrupted": false, "tools": [], "memories": ["Goes by Sam", "Wants to learn to make spore prints", "Has a sister's wedding on June fourteenth and needs a guest outfit"], "recall_ms": 45.4, "eou_s": 1.3250842094421387, "stt_s": 1.3233938217163086, "recall_s": 0.045533613000088735, "llm_ttft_s": 1.0366858179999099, "tts_ttfb_s": 0.2772466789999726, "prompt_tokens": 2208, "cached_tokens": 1925, "violations": [], "memory_ok": true}
+WARNING:livekit.agents:preemptive generation invalidated after `on_user_turn_completed` because the transcript, chat context, tools, or tool choice changed
+{"persona": "moss", "kind": "action", "said": "Note that I found turkey tail on a fallen birch today.", "gap_s": 5.145, "heard": "Note that I found turkey tail on a fallen birch today.", "reply": "I've written it in your journal, Sam: turkey tail on a fallen birch, today. Look under one of the fans. Do you see tiny pores instead of gills?", "interrupted": false, "tools": ["field_note"], "memories": ["Goes by Sam", "Wants to learn to make spore prints", "Walks the Hollow Creek loop most Sundays"], "recall_ms": 38.9, "eou_s": 1.3868443965911865, "stt_s": 1.384678602218628, "recall_s": 0.038978665000058754, "llm_ttft_s": 1.222347457000069, "tts_ttfb_s": 0.28318324300005315, "prompt_tokens": 2349, "cached_tokens": 2130, "violations": [], "tool_ok": true}
+WARNING:livekit.agents:preemptive generation invalidated after `on_user_turn_completed` because the transcript, chat context, tools, or tool choice changed
+{"persona": "moss", "kind": "memory", "said": "Where should I walk this weekend?", "gap_s": 3.706, "heard": "Where should I walk this weekend?", "reply": "My notes don't cover trails, Sam. You know Hollow Creek though. This Sunday, look for dead wood along the loop and check for turkey tail or other fans. What do you hope to find?", "interrupted": false, "tools": [], "memories": ["Goes by Sam", "Walks the Hollow Creek loop most Sundays", "Has a sister's wedding on June fourteenth and needs a guest outfit"], "recall_ms": 44.5, "eou_s": 1.3401367664337158, "stt_s": 1.3383536338806152, "recall_s": 0.04457635400001436, "llm_ttft_s": 1.2670109950000779, "tts_ttfb_s": 0.16586009299999205, "prompt_tokens": 2560, "cached_tokens": 2416, "violations": [], "memory_ok": true}
+WARNING:livekit.agents:preemptive generation invalidated after `on_user_turn_completed` because the transcript, chat context, tools, or tool choice changed
+{"persona": "moss", "kind": "bargein", "said": "Tell me everything you know about slime molds.", "gap_s": 3.506, "barge_in_stop_s": 0.759, "heard": "Tell me everything you know about slime molds.", "reply": "My notes hold only a little, Sam.", "interrupted": true, "tools": [], "memories": ["Goes by Sam", "Wants to learn to make spore prints", "Walks the Hollow Creek loop most Sundays"], "recall_ms": 41.2, "eou_s": 1.3606317043304443, "stt_s": 1.3588221073150635, "recall_s": 0.04132055200011564, "llm_ttft_s": 1.0510304250001354, "tts_ttfb_s": 0.1587368250000054, "prompt_tokens": 2696, "cached_tokens": 2474}
+WARNING:livekit.agents:preemptive generation invalidated after `on_user_turn_completed` because the transcript, chat context, tools, or tool choice changed
+{"persona": "moss", "kind": "chat", "said": "Thank you, goodnight.", "gap_s": 3.854, "heard": "Thank you, good night.", "reply": "Good night, Sam. If you pass rotting wood after dark, look for a faint green glow. Some fungi make their own light.", "interrupted": false, "tools": [], "memories": ["Goes by Sam", "Loves late-night jazz piano, Bill Evans especially", "Has a sister's wedding on June fourteenth and needs a guest outfit"], "recall_ms": 87.2, "eou_s": 1.368884801864624, "stt_s": 1.3683791160583496, "recall_s": 0.03804836799986333, "llm_ttft_s": 1.0238685849999456, "tts_ttfb_s": 0.2660675370000263, "prompt_tokens": 2794, "cached_tokens": 2620, "violations": []}
+WARNING:livekit:livekit_ffi::room_apis::server:279:livekit_ffi::room_apis::server - Attempted to drop unknown FFI handle: 174663
+{
+  "model": "claude-opus-5-5",
+  "stt": "base.en",
+  "overall": {
+    "turns": 15,
+    "answered": 15,
+    "gap_p50_s": 3.706,
+    "gap_p90_s": 4.495,
+    "gap_max_s": 5.145,
+    "stage_median_s": {
+      "eou_s": 1.351,
+      "stt_s": 1.348,
+      "recall_s": 0.038,
+      "llm_ttft_s": 0.899,
+      "tts_ttfb_s": 0.193
+    },
+    "barge_in_stop_s": [
+      0.735,
+      0.653,
+      0.759
+    ],
+    "speech_rule_pass": "12/12",
+    "tool_ok": "5/5",
+    "memory_ok": "4/4",
+    "transcribed_right": "14/15"
+  },
+  "by_persona": {
+    "hush": {
+      "turns": 5,
+      "answered": 5,
+      "gap_p50_s": 3.598,
+      "gap_p90_s": 3.965,
+      "gap_max_s": 3.965,
+      "stage_median_s": {
+        "eou_s": 1.315,
+        "stt_s": 1.313,
+        "recall_s": 0.034,
+        "llm_ttft_s": 0.748,
+        "tts_ttfb_s": 0.167
+      },
+      "barge_in_stop_s": [
+        0.735
+      ],
+      "speech_rule_pass": "4/4",
+      "tool_ok": "2/2",
+      "memory_ok": "1/1",
+      "transcribed_right": "5/5"
+    },
+    "lark": {
+      "turns": 5,
+      "answered": 5,
+      "gap_p50_s": 3.996,
+      "gap_p90_s": 4.495,
+      "gap_max_s": 4.495,
+      "stage_median_s": {
+        "eou_s": 1.359,
+        "stt_s": 1.357,
+        "recall_s": 0.036,
+        "llm_ttft_s": 0.743,
+        "tts_ttfb_s": 0.193
+      },
+      "barge_in_stop_s": [
+        0.653
+      ],
+      "speech_rule_pass": "4/4",
+      "tool_ok": "2/2",
+      "memory_ok": "1/1",
+      "transcribed_right": "5/5"
+    },
+    "moss": {
+      "turns": 5,
+      "answered": 5,
+      "gap_p50_s": 3.854,
+      "gap_p90_s": 5.145,
+      "gap_max_s": 5.145,
+      "stage_median_s": {
+        "eou_s": 1.361,
+        "stt_s": 1.359,
+        "recall_s": 0.041,
+        "llm_ttft_s": 1.051,
+        "tts_ttfb_s": 0.266
+      },
+      "barge_in_stop_s": [
+        0.759
+      ],
+      "speech_rule_pass": "4/4",
+      "tool_ok": "1/1",
+      "memory_ok": "2/2",
+      "transcribed_right": "4/5"
+    }
+  }
+}

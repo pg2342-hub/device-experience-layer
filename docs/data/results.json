@@ -407,5 +407,96 @@
    "cost_usd_per_case": 0.0
   }
  },
- "voice": null
+ "voice": {
+  "model": "claude-opus-5-5",
+  "stt": "base.en",
+  "overall": {
+   "turns": 15,
+   "answered": 15,
+   "gap_p50_s": 3.706,
+   "gap_p90_s": 4.495,
+   "gap_max_s": 5.145,
+   "stage_median_s": {
+    "eou_s": 1.351,
+    "stt_s": 1.348,
+    "recall_s": 0.038,
+    "llm_ttft_s": 0.899,
+    "tts_ttfb_s": 0.193
+   },
+   "barge_in_stop_s": [
+    0.735,
+    0.653,
+    0.759
+   ],
+   "speech_rule_pass": "12/12",
+   "tool_ok": "5/5",
+   "memory_ok": "4/4",
+   "transcribed_right": "14/15"
+  },
+  "by_persona": {
+   "hush": {
+    "turns": 5,
+    "answered": 5,
+    "gap_p50_s": 3.598,
+    "gap_p90_s": 3.965,
+    "gap_max_s": 3.965,
+    "stage_median_s": {
+     "eou_s": 1.315,
+     "stt_s": 1.313,
+     "recall_s": 0.034,
+     "llm_ttft_s": 0.748,
+     "tts_ttfb_s": 0.167
+    },
+    "barge_in_stop_s": [
+     0.735
+    ],
+    "speech_rule_pass": "4/4",
+    "tool_ok": "2/2",
+    "memory_ok": "1/1",
+    "transcribed_right": "5/5"
+   },
+   "lark": {
+    "turns": 5,
+    "answered": 5,
+    "gap_p50_s": 3.996,
+    "gap_p90_s": 4.495,
+    "gap_max_s": 4.495,
+    "stage_median_s": {
+     "eou_s": 1.359,
+     "stt_s": 1.357,
+     "recall_s": 0.036,
+     "llm_ttft_s": 0.743,
+     "tts_ttfb_s": 0.193
+    },
+    "barge_in_stop_s": [
+     0.653
+    ],
+    "speech_rule_pass": "4/4",
+    "tool_ok": "2/2",
+    "memory_ok": "1/1",
+    "transcribed_right": "5/5"
+   },
+   "moss": {
+    "turns": 5,
+    "answered": 5,
+    "gap_p50_s": 3.854,
+    "gap_p90_s": 5.145,
+    "gap_max_s": 5.145,
+    "stage_median_s": {
+     "eou_s": 1.361,
+     "stt_s": 1.359,
+     "recall_s": 0.041,
+     "llm_ttft_s": 1.051,
+     "tts_ttfb_s": 0.266
+    },
+    "barge_in_stop_s": [
+     0.759
+    ],
+    "speech_rule_pass": "4/4",
+    "tool_ok": "1/1",
+    "memory_ok": "2/2",
+    "transcribed_right": "4/5"
+   }
+  }
+ }
 }
