@@ -156,7 +156,7 @@ def main() -> None:
             '<div class="stats">'
             f'<div><b>{sec(vo.get("gap_p50_s"))}</b><span>median pause before the device answers</span></div>'
             f'<div><b>{sec(vo.get("gap_p90_s"))}</b><span>90th percentile pause</span></div>'
-            f'<div><b>{sec(sum(bi) / len(bi)) if bi else "n/a"}</b><span>to go quiet when talked over ({len(bi)} barge-ins)</span></div>'
+            f'<div><b>{sec(sum(bi) / len(bi)) if bi else "n/a"}</b><span>mean time to go quiet when talked over ({len(bi)} barge-ins)</span></div>'
             f'<div><b>{e(vo.get("transcribed_right", ""))}</b><span>caller turns transcribed right</span></div></div>'
             '<div class="scroll"><table class="t"><thead><tr><th>Median per turn</th>' + "".join(f"<th>Whisper {e(m)}</th>" for m in models) + '<th>What runs</th></tr></thead><tbody>'
             f'<tr><td>Pause the caller hears</td>{row("gap_p50_s")}<td>End of speech to first device audio, measured by the caller</td></tr>'
