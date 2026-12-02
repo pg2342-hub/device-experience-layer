@@ -1,0 +1,92 @@
+{
+  "model": "claude-opus-5-5",
+  "stt": "base.en",
+  "overall": {
+    "turns": 15,
+    "answered": 15,
+    "gap_p50_s": 3.242,
+    "gap_p90_s": 3.647,
+    "gap_max_s": 4.901,
+    "stage_median_s": {
+      "eou_s": 1.038,
+      "stt_s": 1.037,
+      "recall_s": 0.027,
+      "llm_ttft_s": 0.933,
+      "tts_ttfb_s": 0.117
+    },
+    "barge_in_stop_s": [
+      0.729,
+      0.758,
+      0.723
+    ],
+    "speech_rule_pass": "12/12",
+    "tool_ok": "4/5",
+    "memory_ok": "4/4",
+    "transcribed_right": "13/15"
+  },
+  "by_persona": {
+    "hush": {
+      "turns": 5,
+      "answered": 5,
+      "gap_p50_s": 3.309,
+      "gap_p90_s": 3.488,
+      "gap_max_s": 3.488,
+      "stage_median_s": {
+        "eou_s": 1.023,
+        "stt_s": 1.021,
+        "recall_s": 0.027,
+        "llm_ttft_s": 0.778,
+        "tts_ttfb_s": 0.117
+      },
+      "barge_in_stop_s": [
+        0.729
+      ],
+      "speech_rule_pass": "4/4",
+      "tool_ok": "2/2",
+      "memory_ok": "1/1",
+      "transcribed_right": "5/5"
+    },
+    "lark": {
+      "turns": 5,
+      "answered": 5,
+      "gap_p50_s": 3.597,
+      "gap_p90_s": 3.647,
+      "gap_max_s": 3.647,
+      "stage_median_s": {
+        "eou_s": 1.033,
+        "stt_s": 1.032,
+        "recall_s": 0.023,
+        "llm_ttft_s": 0.92,
+        "tts_ttfb_s": 0.083
+      },
+      "barge_in_stop_s": [
+        0.758
+      ],
+      "speech_rule_pass": "4/4",
+      "tool_ok": "1/2",
+      "memory_ok": "1/1",
+      "transcribed_right": "4/5"
+    },
+    "moss": {
+      "turns": 5,
+      "answered": 5,
+      "gap_p50_s": 3.242,
+      "gap_p90_s": 4.901,
+      "gap_max_s": 4.901,
+      "stage_median_s": {
+        "eou_s": 1.04,
+        "stt_s": 1.038,
+        "recall_s": 0.031,
+        "llm_ttft_s": 1.254,
+        "tts_ttfb_s": 0.126
+      },
+      "barge_in_stop_s": [
+        0.723
+      ],
+      "speech_rule_pass": "4/4",
+      "tool_ok": "1/1",
+      "memory_ok": "2/2",
+      "transcribed_right": "4/5"
+    }
+  }
+}
