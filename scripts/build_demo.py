@@ -17,6 +17,7 @@ P = ("hush", "lark", "moss")
 NAME = {"hush": "Hush", "lark": "Lark", "moss": "Moss"}
 KIND = {"hush": "headphones", "lark": "fashion charm", "moss": "artist puck"}
 e = html.escape
+PRIMARY_STT = "tiny.en"
 
 
 def _read(p: Path):
@@ -73,11 +74,14 @@ def confusion(d: dict | None, title: str) -> str:
             x = left + j * cell
             v = m[p][q]
             out.append(f'<rect x="{x + 2}" y="{y + 2}" width="{cell - 4}" height="{cell - 4}" rx="8" class="bg"/>')
+            s = (cell - 2 * pad - 4) * (v / per) ** 0.5 if v else 0  # area proportional to count
             if v:
-                s = (cell - 2 * pad - 4) * (v / per) ** 0.5  # area proportional to count
                 cls = "hit" if p == q else "miss"
                 out.append(f'<rect x="{x + cell / 2 - s / 2}" y="{y + cell / 2 - s / 2}" width="{s}" height="{s}" rx="5" class="{cls}"/>')
-            out.append(f'<text x="{x + cell - 8}" y="{y + cell - 9}" text-anchor="end" class="num {"on" if p == q and v / per > .35 else ""}">{v}</text>')
+            if s >= 30:  # big enough to carry its own number
+                out.append(f'<text x="{x + cell / 2}" y="{y + cell / 2 + 5}" text-anchor="middle" class="num on">{v}</text>')
+            else:
+                out.append(f'<text x="{x + cell - 8}" y="{y + cell - 9}" text-anchor="end" class="num">{v}</text>')
     out.append("</svg></figure>")
     return "".join(out)
 
@@ -110,9 +114,9 @@ def main() -> None:
     rm = {a: _read(ROOT / "reports" / "memory" / a / "results.json") for a in ("memory", "transcript")}
     pc = {a: cases(r) for a, r in rp.items() if r}
     mc = {a: cases(r) for a, r in rm.items() if r}
-    voice = S.get("voice") or {}
-    vo = voice.get("overall") or {}
-    st = vo.get("stage_median_s") or {}
+    voices = {k: v["overall"] for k, v in (S.get("voice") or {}).items() if k != "first_pass" and v}
+    primary = PRIMARY_STT if PRIMARY_STT in voices else next(iter(voices), None)
+    vo = voices.get(primary) or {}
     by_group = defaultdict(int)
     for r in pc.get("layer", []):
         by_group[r["group"]] += r["state"] == "pass"
@@ -139,25 +143,31 @@ def main() -> None:
 
     voice_html = ""
     if vo:
-        def s(v):
+        def sec(v):
             return "n/a" if v is None else f"{v:.2f} s"
+        models = [m for m in ("base.en", "tiny.en") if m in voices]
         bi = [b for b in vo.get("barge_in_stop_s", []) if b is not None]
+        stage = lambda k: "".join(f'<td class="n">{sec(voices[m]["stage_median_s"].get(k))}</td>' for m in models)  # noqa: E731
+        row = lambda k: "".join(f'<td class="n">{sec(voices[m].get(k))}</td>' for m in models)  # noqa: E731
+        txt = lambda k: "".join(f'<td class="n">{e(str(voices[m].get(k, "")))}</td>' for m in models)  # noqa: E731
         voice_html = (
             f'<h2 id="voice">Voice loop</h2><p class="point">A scripted caller spoke {vo["turns"]} turns into a LiveKit room, '
-            f'three devices each, and timed every reply from the end of its speech to the first sound back.</p>'
+            f'five per device, and timed every reply from the end of its speech to the first sound back. Figures below use Whisper {e(primary)}.</p>'
             '<div class="stats">'
-            f'<div><b>{s(vo.get("gap_p50_s"))}</b><span>median pause before the device answers</span></div>'
-            f'<div><b>{s(vo.get("gap_p90_s"))}</b><span>90th percentile pause</span></div>'
-            f'<div><b>{s(sum(bi) / len(bi)) if bi else "n/a"}</b><span>to go quiet when talked over ({len(bi)} barge-ins)</span></div>'
-            f'<div><b>{e(vo.get("speech_rule_pass", ""))}</b><span>spoken replies within speech rules</span></div></div>'
-            '<div class="scroll"><table class="t"><thead><tr><th>Stage (median)</th><th>Time</th><th>What runs</th></tr></thead><tbody>'
-            f'<tr><td>End of turn</td><td class="n">{s(st.get("eou_s"))}</td><td>Silero VAD waits 0.5 s of silence, then Whisper transcribes</td></tr>'
-            f'<tr><td>Transcription</td><td class="n">{s(st.get("stt_s"))}</td><td>faster-whisper base.en on the runner CPU (inside end of turn)</td></tr>'
-            f'<tr><td>Memory recall</td><td class="n">{s(st.get("recall_s"))}</td><td>Hybrid search over the device-visible memories</td></tr>'
-            f'<tr><td>First token</td><td class="n">{s(st.get("llm_ttft_s"))}</td><td>Claude, low effort, cached system prompt</td></tr>'
-            f'<tr><td>First audio</td><td class="n">{s(st.get("tts_ttfb_s"))}</td><td>Piper speaks the first sentence</td></tr>'
-            f'</tbody></table></div><p class="note">Device actions called when asked: {e(vo.get("tool_ok", ""))}. Memory used when the turn called for it: {e(vo.get("memory_ok", ""))}. '
-            f'Whisper heard the caller right: {e(vo.get("transcribed_right", ""))}.</p>')
+            f'<div><b>{sec(vo.get("gap_p50_s"))}</b><span>median pause before the device answers</span></div>'
+            f'<div><b>{sec(vo.get("gap_p90_s"))}</b><span>90th percentile pause</span></div>'
+            f'<div><b>{sec(sum(bi) / len(bi)) if bi else "n/a"}</b><span>to go quiet when talked over ({len(bi)} barge-ins)</span></div>'
+            f'<div><b>{e(vo.get("transcribed_right", ""))}</b><span>caller turns transcribed right</span></div></div>'
+            '<div class="scroll"><table class="t"><thead><tr><th>Median per turn</th>' + "".join(f"<th>Whisper {e(m)}</th>" for m in models) + '<th>What runs</th></tr></thead><tbody>'
+            f'<tr><td>Pause the caller hears</td>{row("gap_p50_s")}<td>End of speech to first device audio, measured by the caller</td></tr>'
+            f'<tr><td>End of turn</td>{stage("eou_s")}<td>Silero VAD hears silence, then Whisper transcribes</td></tr>'
+            f'<tr><td>Transcription</td>{stage("stt_s")}<td>faster-whisper on the runner CPU (part of end of turn)</td></tr>'
+            f'<tr><td>Memory recall</td>{stage("recall_s")}<td>Hybrid search over the memories this device may see</td></tr>'
+            f'<tr><td>First token</td>{stage("llm_ttft_s")}<td>Claude at low effort, system prompt cached</td></tr>'
+            f'<tr><td>First audio</td>{stage("tts_ttfb_s")}<td>Piper speaks the first sentence</td></tr>'
+            f'<tr><td>Heard right</td>{txt("transcribed_right")}<td>Caller lines Whisper got right (70% of words or more)</td></tr>'
+            f'<tr><td>Speech rules</td>{txt("speech_rule_pass")}<td>Spoken replies inside the persona rules</td></tr>'
+            f'</tbody></table></div><p class="note">Device actions called when asked: {e(vo.get("tool_ok", ""))}. Memory used when the turn called for it: {e(vo.get("memory_ok", ""))}.</p>')
 
     cm = "".join(confusion((S.get("distinct") or {}).get(a), t) for a, t in (("layer", "Experience layer"), ("generic", "Generic prompt")))
     persona_rows = detail_rows(pc.get("layer", []), "p", "persona")
@@ -170,6 +180,7 @@ def main() -> None:
         persona_rows=persona_rows, generic_rows=generic_rows, mem_rows=mem_rows,
         n_h=counts["hush"], n_l=counts["lark"], n_m=counts["moss"], n_mem=len(mc.get("memory", [])) + len(mc.get("transcript", [])),
         cost=f"${cost:.4f}" if cost else "n/a", repo=REPO,
+        personas=json.dumps({p: (ROOT / "personas" / f"{p}.yaml").read_text(encoding="utf-8") for p in P}).replace("</", "<\\/"),
     )
     (ROOT / "docs" / "index.html").write_text(page, encoding="utf-8")
     print("wrote docs/index.html")

@@ -9,8 +9,14 @@
     "test": "tsc -p tsconfig.json && node --test dist/test/compile.test.js",
     "bundles": "tsc -p tsconfig.json && node dist/src/cli.js build ../personas/hush.yaml ../personas/lark.yaml ../personas/moss.yaml --out ../bundles",
     "bundles:check": "tsc -p tsconfig.json && node dist/src/cli.js build ../personas/hush.yaml ../personas/lark.yaml ../personas/moss.yaml --out ../bundles --check",
-    "editor": "tsc -p tsconfig.editor.json"
+    "editor": "esbuild src/editor.ts --bundle --minify --format=iife --target=es2020 --outfile=../docs/kit.js"
   },
-  "dependencies": { "yaml": "2.8.1" },
-  "devDependencies": { "typescript": "5.9.3", "@types/node": "22.18.0" }
+  "dependencies": {
+    "yaml": "2.8.1"
+  },
+  "devDependencies": {
+    "@types/node": "22.18.0",
+    "esbuild": "^0.25.10",
+    "typescript": "5.9.3"
+  }
 }

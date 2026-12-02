@@ -52,7 +52,16 @@
 .v.bad{white-space:normal;color:var(--ink)}
 .v.bad.crit::before{content:"";display:inline-block;width:8px;height:8px;border-radius:2px;background:var(--ink);margin-right:6px;vertical-align:1px}
 .why{font-weight:400;font-size:13px;color:var(--ink-2);margin-top:4px;max-width:240px}
-#cases tr.lit td{background:var(--green-wash)}
+#cases .kit{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:14px;margin-top:6px}
+.kit textarea{width:100%;min-height:420px;box-sizing:border-box;border:1px solid var(--rule);border-radius:12px;padding:14px;font:400 12.5px/1.5 var(--mono);color:var(--ink);background:var(--paper);resize:vertical}
+.kit-pane{border:1px solid var(--rule);border-radius:12px;background:#f7f7f5;padding:14px;max-height:460px;overflow:auto;min-width:0}
+.kit-pane pre{white-space:pre-wrap;font-size:12px;margin:4px 0 0}
+.kit-pane h4{margin:12px 0 0;font:500 13px var(--sans)}
+.kit-status{font:500 13px var(--mono);margin:0 0 8px}
+.kit-status.ok{color:var(--green)}.kit-status.bad{color:var(--ink)}
+.kit-facts{margin:0;display:grid;gap:8px}.kit-facts dt{font:500 12px var(--mono);color:var(--ink-2)}.kit-facts dd{margin:2px 0 0;font-size:14px}
+.kit-errs{margin:0;padding-left:1.1em;font-size:14px}.kit-errs li{margin:6px 0}
+tr.lit td{background:var(--green-wash)}
 #cases tr{scroll-margin-top:24px}
 .abl{border:1px solid var(--rule);border-radius:16px;background:#f7f7f5;overflow:hidden}
 .arow{grid-template-columns:minmax(0,13em) minmax(0,1fr) 6.5em}
@@ -98,17 +107,27 @@
 .cm .hit{fill:var(--green)}
 .cm .miss{fill:var(--ink)}
 .cm .num{font:500 12px var(--mono);fill:var(--ink-2);font-variant-numeric:tabular-nums}
-.cm .num.on{fill:var(--paper)}
+.cm .num.on{fill:var(--paper);font-size:14px}
+#cases td.n{white-space:nowrap}
 .stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin:10px 0 18px}
 .stats div{border:1px solid var(--rule);border-radius:16px;background:#f7f7f5;padding:16px}
 .stats b{display:block;font:300 30px/1.1 var(--serif);font-variant-numeric:tabular-nums}
 .stats span{display:block;color:var(--ink-2);font-size:13px;margin-top:6px;line-height:1.35}
 .arch{margin:6px 0 0;padding-left:1.2em;font-size:16px;max-width:42em}
 .arch li{margin:6px 0}
+.kit{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:14px;margin-top:6px}
+.kit textarea{width:100%;min-height:420px;box-sizing:border-box;border:1px solid var(--rule);border-radius:12px;padding:14px;font:400 12.5px/1.5 var(--mono);color:var(--ink);background:var(--paper);resize:vertical}
+.kit-pane{border:1px solid var(--rule);border-radius:12px;background:#f7f7f5;padding:14px;max-height:460px;overflow:auto;min-width:0}
+.kit-pane pre{white-space:pre-wrap;font-size:12px;margin:4px 0 0}
+.kit-pane h4{margin:12px 0 0;font:500 13px var(--sans)}
+.kit-status{font:500 13px var(--mono);margin:0 0 8px}
+.kit-status.ok{color:var(--green)}.kit-status.bad{color:var(--ink)}
+.kit-facts{margin:0;display:grid;gap:8px}.kit-facts dt{font:500 12px var(--mono);color:var(--ink-2)}.kit-facts dd{margin:2px 0 0;font-size:14px}
+.kit-errs{margin:0;padding-left:1.1em;font-size:14px}.kit-errs li{margin:6px 0}
 tr.lit td{background:var(--green-wash)}
 details{margin:10px 0}
 summary{cursor:pointer;font-weight:500}
-@media (max-width:1000px){.cms{grid-template-columns:1fr}.stats{grid-template-columns:1fr 1fr}}
+@media (max-width:1000px){.kit{grid-template-columns:1fr}.cms{grid-template-columns:1fr}.stats{grid-template-columns:1fr 1fr}}
 </style></head><body><main>
 
 <div class="head">
@@ -125,6 +144,11 @@ $verdict
   <div class="cms">$cm</div>
 
   $voice
+
+  <h2 id="kit">Try the persona kit</h2>
+  <p class="point">This is the TypeScript kit a partner would use, running in your browser. Edit a persona, or break one (set <code>max_words</code> to 200, or share a category that is never stored), and the bundle or the problems update as you type.</p>
+  <div class="seg" id="kit-pick" role="radiogroup" aria-label="Start from"><button type="button" role="radio" aria-checked="true" data-p="hush">Hush</button><button type="button" role="radio" aria-checked="false" data-p="lark">Lark</button><button type="button" role="radio" aria-checked="false" data-p="moss">Moss</button></div>
+  <div class="kit"><textarea id="kit-yaml" spellcheck="false" aria-label="Persona YAML"></textarea><div class="kit-pane"><p id="kit-status" class="kit-status" aria-live="polite"></p><div id="kit-out"></div></div></div>
 
   <h2 id="how">How it works</h2>
   <ol class="arch">
@@ -144,7 +168,7 @@ $verdict
 </div>
 
 <aside class="side" aria-label="About this build">
-  <nav aria-label="On this page"><a href="#distinct">Do they sound different?</a><a href="#voice">Voice loop</a><a href="#how">How it works</a><a href="#detail">Every turn</a></nav>
+  <nav aria-label="On this page"><a href="#distinct">Do they sound different?</a><a href="#voice">Voice loop</a><a href="#kit">Try the kit</a><a href="#how">How it works</a><a href="#detail">Every turn</a></nav>
   <div><h3>Data</h3><p>All three devices, their personas and every conversation are invented for this build. Moss's field notes are written for it from general mycology knowledge. Every number on this page comes from the recorded runs in the repo, graded by golive-gate. Average cost per graded persona turn, including the judge: $cost.</p></div>
   <div><h3>Run it yourself</h3><p>Python 3.12, Node 22. The gates replay the recorded runs, so no API key is needed.</p><pre>pip install -r requirements.txt
 golive run golive_persona.yml</pre></div>
@@ -164,4 +188,5 @@ document.querySelectorAll('.cell').forEach(c=>c.addEventListener('click',()=>{
  const d=row.closest('details'); if(d)d.open=true;
  row.hidden=false; row.classList.add('lit');
 }));
-</script></body></html>
+</script>
+<script>window.PERSONAS=$personas;</script><script src="kit.js"></script></body></html>

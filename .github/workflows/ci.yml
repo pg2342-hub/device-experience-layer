@@ -16,6 +16,7 @@ jobs:
           npm ci
           npm test
           npm run bundles:check
+          npx tsc -p tsconfig.editor.json
   python:
     runs-on: ubuntu-24.04
     steps:

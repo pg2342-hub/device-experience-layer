@@ -32,13 +32,12 @@ jobs:
           sleep 3
           WHISPER_MODEL=base.en python -m voice.run_eval 2>&1 | tee runs/logs/voice-base.log
           WHISPER_MODEL=tiny.en python -m voice.run_eval 2>&1 | tee runs/logs/voice-tiny.log
-          python scripts/summarize.py || true
       - name: Commit the voice results
         if: always()
         run: |
           git config user.name "Pranav Gudise"
           git config user.email "273664482+pg2342-hub@users.noreply.github.com"
-          git add runs/voice runs/logs docs/data
+          git add runs/voice runs/logs
           git commit -m "Record the voice loop eval" || echo "nothing to commit"
           git pull --rebase origin main
           git push
