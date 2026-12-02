@@ -9,7 +9,7 @@ and listens to the agent's audio track. For each turn it records:
 
 It also checks each spoken reply with the same speech guards as the text evals, whether the expected device action
 was called, and whether a memory turn used the memory. Needs a LiveKit dev server (livekit-server --dev) and
-ANTHROPIC_API_KEY. Writes runs/voice/<persona>.jsonl and runs/voice/summary.json.
+ANTHROPIC_API_KEY. Writes runs/voice/<whisper model>/<persona>.jsonl and summary.json.
 
     python -m voice.run_eval [--personas hush,lark,moss]
 """
@@ -40,7 +40,7 @@ SECRET = os.environ.get("LIVEKIT_API_SECRET", "secret")
 RATE = 48000
 FRAME = RATE // 100  # 10 ms
 LOUD = 300  # int16 RMS above this is speech
-OUT = ROOT / "runs" / "voice"
+OUT = ROOT / "runs" / "voice" / os.environ.get("WHISPER_MODEL", "base.en")
 
 
 def token(room: str, who: str) -> str:

@@ -55,7 +55,10 @@ SYSTEM = """You turn one finished conversation between a person and a voice devi
 
 Propose a memory only for something the person said is true about themselves now: a preference, a routine, their name,
 a plan, something they found or did. Each memory is one short statement of the current value; never mention an old value.
-If the person corrects or changes something ("actually", "not anymore", "I switched to"), propose only the new value.
+If the person corrects or changes something ("actually", "not anymore", "I'm over it", "these days"), propose only the new value.
+You are shown what is already remembered. If a memory is a new value for one of those, reuse that exact slot name so the
+old value is retired: a new favorite band replaces the old favorite band, a new go-to look replaces the old one.
+Propose at most one memory per slot.
 Do not propose: things about other people, hypotheticals, jokes, questions, things the device said, or passing moods.
 Put health, money, body measurements and home or work addresses in their never-store category if one fits, so they can be dropped.
 Copy the evidence exactly from the person's own words. If nothing is worth remembering, return an empty list."""
@@ -66,13 +69,19 @@ def transcript_text(session: dict) -> str:
     return "\n".join(f"{who[s]}: {t}" for s, t in session["turns"])
 
 
-def extract(bundle: Bundle, session: dict, client) -> tuple[list[dict], dict]:
+def known_block(existing: list) -> str:
+    if not existing:
+        return "Already remembered: nothing yet."
+    return "Already remembered (slot: memory):\n" + "\n".join(f"- {m.slot}: {m.text}" for m in existing)
+
+
+def extract(bundle: Bundle, session: dict, client, existing: list | None = None) -> tuple[list[dict], dict]:
     acc = {"input_tokens": 0, "output_tokens": 0, "cache_read_tokens": 0, "cache_write_tokens": 0}
     msg = client.beta.messages.create(
         model=MODEL,
         max_tokens=4000,
         system=[{"type": "text", "text": SYSTEM, "cache_control": {"type": "ephemeral"}}],
-        messages=[{"role": "user", "content": f"Device: {bundle.name} ({bundle.raw['device']['kind']}). Date: {session['date']}.\n\n{transcript_text(session)}"}],
+        messages=[{"role": "user", "content": f"Device: {bundle.name} ({bundle.raw['device']['kind']}). Date: {session['date']}.\n\n{known_block(existing or [])}\n\n{transcript_text(session)}"}],
         betas=["server-side-fallback-2026-07-01"],
         fallbacks="default",
         output_config={"effort": "low", "format": {"type": "json_schema", "schema": _schema(bundle)}},
@@ -117,11 +126,22 @@ def _slot(s: str) -> str:
     return re.sub(r"[^a-z0-9 ]", "", s.lower()).strip()
 
 
+def one_per_slot(kept: list[dict]) -> list[dict]:
+    """Two candidates for the same slot from one session are one fact said twice: keep the clearest, most specific.
+    Without this, the second would retire the first as if it were an update."""
+    best: dict[str, dict] = {}
+    for c in kept:
+        k = _slot(c["slot"])
+        if k not in best or (c["confidence"], len(c["text"])) > (best[k]["confidence"], len(best[k]["text"])):
+            best[k] = c
+    return list(best.values())
+
+
 def resolve_and_store(store: Store, bundle: Bundle, user_id: str, session: dict, kept: list[dict], embed) -> list[dict]:
     """Stages 3 and 4. Returns a log of what happened to each memory."""
     shared = set(bundle.raw["memory"]["share_across_devices"])
     log = []
-    for c in kept:
+    for c in one_per_slot(kept):
         scope = "shared" if c["category"] in shared else f"device:{bundle.id}"
         existing = [m for m in store.active(user_id) if m.scope == scope]
         same = [m for m in existing if _slot(m.slot) == _slot(c["slot"])]
@@ -147,7 +167,7 @@ def resolve_and_store(store: Store, bundle: Bundle, user_id: str, session: dict,
 
 def encode_session(store: Store, bundle: Bundle, user_id: str, session: dict, client, embed) -> dict:
     t0 = time.time()
-    candidates, acc = extract(bundle, session, client)
+    candidates, acc = extract(bundle, session, client, store.visible_to(user_id, bundle.id))
     kept, dropped = police(bundle, session, candidates)
     log = resolve_and_store(store, bundle, user_id, session, kept, embed)
     acc["cost_usd"] = cost(acc)

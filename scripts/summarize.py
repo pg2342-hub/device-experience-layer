@@ -60,7 +60,7 @@ def main() -> None:
         "persona": {a: gate(ROOT / "reports" / "persona" / a) for a in ("layer", "generic")},
         "distinct": {a: distinct(a) for a in ("layer", "generic")},
         "memory": {a: gate(ROOT / "reports" / "memory" / a) for a in ("memory", "transcript")},
-        "voice": _read(ROOT / "runs" / "voice" / "summary.json"),
+        "voice": {d.name: _read(d / "summary.json") for d in sorted((ROOT / "runs" / "voice").glob("*")) if (d / "summary.json").exists()},
     }
     dest = ROOT / "docs" / "data" / "results.json"
     dest.parent.mkdir(parents=True, exist_ok=True)

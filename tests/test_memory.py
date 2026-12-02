@@ -74,3 +74,16 @@ def test_transcript_baseline_keeps_everything():
     m = TranscriptMemory()
     m.add_session(sess("lark", "I'm drowning in credit card debt, so nothing pricey please."))
     assert "credit card debt" in m.recall("jacket ideas", E)[0]
+
+
+def test_one_fact_said_twice_in_a_session_is_kept_once():
+    from memory.encoder import one_per_slot
+    kept = [{"slot": "Work setup", "text": "Wants brown noise with noise cancelling on while working", "confidence": 0.9},
+            {"slot": "work setup", "text": "Prefers noise cancelling at work", "confidence": 0.9}]
+    assert [c["text"] for c in one_per_slot(kept)] == ["Wants brown noise with noise cancelling on while working"]
+
+
+def test_plural_still_counts_as_recalled():
+    from evals.memory_checks import has
+    assert has("Wants to learn how to make spore prints", "spore print")
+    assert not has("Loves greenery", "green")

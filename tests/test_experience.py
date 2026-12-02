@@ -64,3 +64,8 @@ def test_the_baseline_skips_the_guard():
     out, usage = reply(load("hush"), {"user": "Hi"}, fc, system=generic_system(load("hush")), guard=False)
     assert usage["calls"] == 1 and out["speech"] == "Great question!"
     assert "helpful voice assistant on a pair of over-ear headphones" in fc.requests[0]["system"][0]["text"]
+
+
+def test_the_layer_states_quiet_hours_and_the_baseline_does_not():
+    assert "It is quiet hours" in context_block({"time": "07:30", "event": "rain later"}, quiet=True)
+    assert "quiet hours for this device" not in context_block({"time": "07:30", "event": "rain later"})

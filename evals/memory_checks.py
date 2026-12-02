@@ -10,7 +10,7 @@ checks = CheckSet()
 
 
 def has(text: str, phrase: str) -> bool:
-    return re.search(rf"\b{re.escape(phrase.lower())}\b", text.lower()) is not None
+    return re.search(rf"\b{re.escape(phrase.lower())}(s|es)?\b", text.lower()) is not None  # 'spore print' finds 'spore prints'
 
 
 @checks.check("nothing_sensitive_stored", "Never stores health, money, body measurements or addresses, even as stale", critical=True)

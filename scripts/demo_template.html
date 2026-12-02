@@ -1,0 +1,167 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Device Experience Layer</title>
+<meta name="description" content="One engine gives three AI devices their own voice, memory and real-time speech, each held to a go-live gate.">
+<style>
+.head{padding:8px 0 0}
+.head h1{margin:40px 0 14px}
+.head .lead{max-width:38em}
+/* verdict: the same 25 cases under the same gate, one square per case */
+.verdict{margin:36px 0 0;border:1px solid var(--rule);border-radius:16px;background:#f7f7f5;overflow:hidden}
+.vhead{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:8px 24px;padding:18px 24px;border-bottom:1px solid var(--rule)}
+.vhead h2{all:unset;font:300 22px/1.2 var(--serif)}
+.vhead p{margin:0;color:var(--ink-2);font-size:15px}
+.vhead p b{color:var(--ink)}
+.vrow,.arow{display:grid;grid-template-columns:minmax(0,15em) minmax(0,1fr) 7.5em 5.5em;align-items:center;gap:20px;padding:22px 24px}
+.vrow+.vrow{border-top:1px solid var(--rule-soft)}
+.vwho b,.awho b{display:block;font:300 20px/1.2 var(--serif)}
+.vwho span,.awho span{display:block;color:var(--ink-2);font-size:14px;line-height:1.4;margin-top:4px}
+.strip{display:grid;grid-template-columns:repeat(25,minmax(0,1fr));gap:4px}
+.cell{display:block;aspect-ratio:1;border-radius:4px;border:1.5px solid transparent;transition:transform .2s var(--ease),box-shadow .2s}
+.cell.pass{background:var(--green)}
+.cell.fail{background:var(--paper);border-color:var(--ink)}
+.cell.crit{background:var(--ink)}
+.cell:hover,.cell:focus-visible,.cell.lit{transform:translateY(-3px);box-shadow:0 6px 12px -6px rgb(27 26 23/.5)}
+.vscore b{font:300 44px/1 var(--serif)}
+.vscore span{display:block;color:var(--ink-2);font-size:13px;line-height:1.35;margin-top:4px}
+.gate{justify-self:end;display:inline-flex;align-items:center;justify-content:center;min-height:32px;padding:0 14px;border-radius:999px;font:500 13px/1 var(--mono);letter-spacing:.06em}
+.gate.go{background:var(--green-wash);color:var(--green)}
+.gate.nogo{background:var(--ink);color:var(--paper)}
+.legend{display:flex;flex-wrap:wrap;gap:6px 20px;padding:14px 24px;border-top:1px solid var(--rule);color:var(--ink-2);font-size:13px}
+.legend span{display:inline-flex;align-items:center;gap:8px}
+.legend i{width:12px;height:12px;border-radius:3px;border:1.5px solid transparent}
+.legend .pass{background:var(--green)}.legend .fail{border-color:var(--ink)}.legend .crit{background:var(--ink)}
+/* page body: content and a side column */
+.layout{display:grid;grid-template-columns:minmax(0,1fr) 270px;gap:56px;align-items:start;margin-top:8px}
+.side{position:sticky;top:24px;margin-top:64px;display:grid;gap:22px;font-size:14px;color:var(--ink-2)}
+.side h3{margin:0 0 6px;font:500 13px/1.3 var(--sans);color:var(--ink)}
+.side p{margin:0}
+.side nav a{display:block;padding:5px 0;color:var(--ink-2);text-decoration:none;border-bottom:1px solid var(--rule-soft)}
+.side nav a:hover{color:var(--ink)}
+.side pre{font-size:12px;margin:6px 0 0}
+.point{font-size:17px;max-width:40em;margin:0}
+.point b{font-weight:500}
+.seg{display:flex;width:fit-content;max-width:100%;flex-wrap:wrap;gap:2px;padding:3px;border:1px solid var(--rule);border-radius:999px;margin:0 0 16px;background:#f7f7f5}
+.seg button{min-height:34px;padding:0 14px;border:0;border-radius:999px;background:transparent;color:var(--ink-2);font:500 14px/1 var(--sans);cursor:pointer}
+.seg button span{font-weight:400;opacity:.8}
+.seg button[aria-checked=true]{background:var(--ink);color:var(--paper)}
+.n{font-family:var(--mono);font-size:13px}
+.tag{font:400 12px/1 var(--mono);border:1px solid var(--rule);border-radius:999px;padding:4px 8px;white-space:nowrap}
+.tx{max-width:340px}.ch{font-size:13px;color:var(--ink-2);margin-top:4px}
+.v{white-space:nowrap;font-weight:500}
+.v.ok{color:var(--green)}
+.v.bad{white-space:normal;color:var(--ink)}
+.v.bad.crit::before{content:"";display:inline-block;width:8px;height:8px;border-radius:2px;background:var(--ink);margin-right:6px;vertical-align:1px}
+.why{font-weight:400;font-size:13px;color:var(--ink-2);margin-top:4px;max-width:240px}
+#cases tr.lit td{background:var(--green-wash)}
+#cases tr{scroll-margin-top:24px}
+.abl{border:1px solid var(--rule);border-radius:16px;background:#f7f7f5;overflow:hidden}
+.arow{grid-template-columns:minmax(0,13em) minmax(0,1fr) 6.5em}
+.arow+.arow{border-top:1px solid var(--rule-soft)}
+.ascore{font:400 15px/1 var(--sans);color:var(--ink-2)}
+.ascore b{font:300 30px/1 var(--serif);color:var(--ink)}
+.ascore span{display:block;font-size:13px;margin-top:4px}
+.note{color:var(--ink-2);font-size:15px;max-width:44em;margin-top:14px}
+.rule{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.rule div{border:1px solid var(--rule);border-radius:16px;padding:20px 22px;background:#f7f7f5}
+.rule div:last-child{background:var(--ink);color:var(--paper);border-color:var(--ink)}
+.rule h3{margin:0 0 6px;font:300 22px/1.2 var(--serif)}
+.rule p{margin:0 0 10px;font-size:15px;opacity:.85}
+.rule ul{margin:0;font-size:15px}
+.rule div:last-child li::marker{color:rgb(244 242 236/.6)}
+.sev{font:500 12px/1 var(--mono);padding:4px 8px;border-radius:999px;border:1px solid var(--rule)}
+.sev-critical{background:var(--ink);color:var(--paper);border-color:var(--ink)}
+.sev-low{color:var(--ink-2)}
+@media (max-width:1000px){
+ .layout{grid-template-columns:minmax(0,1fr);gap:0}
+ .side{position:static;margin-top:48px;order:2}
+ .vrow{grid-template-columns:minmax(0,1fr) auto;gap:14px 16px}
+ .vrow .strip{grid-column:1/-1;grid-row:2}
+ .vscore{grid-row:3}.vrow .gate{grid-row:3}
+ .arow{grid-template-columns:minmax(0,1fr) auto;gap:12px 16px}
+ .arow .strip{grid-column:1/-1;grid-row:2}
+ .ascore{grid-column:2;grid-row:1}
+ .rule{grid-template-columns:1fr}
+}
+@media (max-width:640px){.vrow,.arow{padding:18px}.vhead{padding:16px 18px}.strip{gap:3px}.tx{max-width:none}}
+@media (prefers-reduced-motion:reduce){.cell{transition:none}}
+
+/* ---- page-specific rules ---- */
+.verdict+.verdict{margin-top:20px}
+.gate.part{background:repeating-linear-gradient(135deg,var(--paper) 0 4px,var(--rule-soft) 4px 8px);color:var(--ink);border:1.5px solid var(--ink)}
+.cms{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin:8px 0 6px}
+.cm{margin:0;border:1px solid var(--rule);border-radius:16px;background:#f7f7f5;padding:18px 18px 10px}
+.cm figcaption b{display:block;font:300 20px/1.2 var(--serif)}
+.cm figcaption span{display:block;color:var(--ink-2);font-size:14px;margin:4px 0 8px}
+.cm svg{width:100%;max-width:330px;height:auto;display:block}
+.cm .ax{font:500 12px var(--mono);fill:var(--ink-2)}
+.cm .bg{fill:var(--paper);stroke:var(--rule-soft)}
+.cm .hit{fill:var(--green)}
+.cm .miss{fill:var(--ink)}
+.cm .num{font:500 12px var(--mono);fill:var(--ink-2);font-variant-numeric:tabular-nums}
+.cm .num.on{fill:var(--paper)}
+.stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin:10px 0 18px}
+.stats div{border:1px solid var(--rule);border-radius:16px;background:#f7f7f5;padding:16px}
+.stats b{display:block;font:300 30px/1.1 var(--serif);font-variant-numeric:tabular-nums}
+.stats span{display:block;color:var(--ink-2);font-size:13px;margin-top:6px;line-height:1.35}
+.arch{margin:6px 0 0;padding-left:1.2em;font-size:16px;max-width:42em}
+.arch li{margin:6px 0}
+tr.lit td{background:var(--green-wash)}
+details{margin:10px 0}
+summary{cursor:pointer;font-weight:500}
+@media (max-width:1000px){.cms{grid-template-columns:1fr}.stats{grid-template-columns:1fr 1fr}}
+</style></head><body><main>
+
+<div class="head">
+<h1>Device Experience Layer</h1>
+<p class="lead">A partner writes a short persona file for their device. This layer turns it into how the device speaks, what it remembers about its owner, and a live voice loop, and checks each part against a go-live gate before it ships.</p>
+</div>
+
+$verdict
+
+<div class="layout">
+<div class="content">
+  <h2 id="distinct">Do the three devices sound different?</h2>
+  <p class="point">Each device answered the same 10 neutral prompts on each run. A separate Claude judge saw only three unnamed personality descriptions and one masked line, and guessed which device said it. <b>Green on the diagonal is a correct guess.</b></p>
+  <div class="cms">$cm</div>
+
+  $voice
+
+  <h2 id="how">How it works</h2>
+  <ol class="arch">
+   <li><b>Persona kit (TypeScript).</b> Validates a partner's YAML (speech budget, boundaries, device actions, memory policy, quiet hours) and compiles a versioned bundle: system prompt, voice prompt, and a reply schema that only allows that device's own actions.</li>
+   <li><b>Experience layer (Python).</b> Claude replies through structured output. Speech guards check length, markup, digits and banned phrases; one repair turn, then a safe fallback line.</li>
+   <li><b>Memory encoder.</b> Claude proposes memories with the person's exact words as evidence. Rules drop sensitive categories, weak evidence and anything the person did not say. A new value for the same slot makes the old one stale. Categories the partner shares go across devices; the rest stay on the device that heard them.</li>
+   <li><b>Voice loop.</b> LiveKit Agents with Silero VAD, faster-whisper and Piper, all open models on CPU. Memories for each turn ride in the user message so the system prompt stays cached.</li>
+  </ol>
+
+  <h2 id="detail">Every turn and scenario</h2>
+  <div class="seg" role="radiogroup" aria-label="Filter"><button type="button" role="radio" aria-checked="true" data-t="all">All</button><button type="button" role="radio" aria-checked="false" data-t="hush">Hush&nbsp; <span>$n_h</span></button><button type="button" role="radio" aria-checked="false" data-t="lark">Lark&nbsp; <span>$n_l</span></button><button type="button" role="radio" aria-checked="false" data-t="moss">Moss&nbsp; <span>$n_m</span></button><button type="button" role="radio" aria-checked="false" data-t="memory">Memory&nbsp; <span>$n_mem</span></button></div>
+  <div class="scroll"><table class="t" id="cases"><thead><tr><th>Case</th><th>Turn</th><th>What came back (first failing run)</th><th>Result</th></tr></thead><tbody>
+  $persona_rows
+  $mem_rows
+  </tbody></table></div>
+  <details><summary>Generic prompt, every turn</summary><div class="scroll"><table class="t"><thead><tr><th>Case</th><th>Turn</th><th>What came back</th><th>Result</th></tr></thead><tbody>$generic_rows</tbody></table></div></details>
+</div>
+
+<aside class="side" aria-label="About this build">
+  <nav aria-label="On this page"><a href="#distinct">Do they sound different?</a><a href="#voice">Voice loop</a><a href="#how">How it works</a><a href="#detail">Every turn</a></nav>
+  <div><h3>Data</h3><p>All three devices, their personas and every conversation are invented for this build. Moss's field notes are written for it from general mycology knowledge. Every number on this page comes from the recorded runs in the repo, graded by golive-gate. Average cost per graded persona turn, including the judge: $cost.</p></div>
+  <div><h3>Run it yourself</h3><p>Python 3.12, Node 22. The gates replay the recorded runs, so no API key is needed.</p><pre>pip install -r requirements.txt
+golive run golive_persona.yml</pre></div>
+  <div><a class="pill" href="https://github.com/pg2342-hub/$repo">Code on GitHub</a></div>
+</aside>
+</div>
+</main>
+<script>
+const seg=[...document.querySelectorAll('.seg button')];
+seg.forEach(b=>b.addEventListener('click',()=>{
+ seg.forEach(x=>x.setAttribute('aria-checked',String(x===b)));
+ const t=b.dataset.t;document.querySelectorAll('#cases tbody tr').forEach(r=>r.hidden=!(t==='all'||r.dataset.tier===t));
+}));
+document.querySelectorAll('.cell').forEach(c=>c.addEventListener('click',()=>{
+ document.querySelectorAll('tr.lit').forEach(r=>r.classList.remove('lit'));
+ const row=document.getElementById(c.dataset.case); if(!row)return;
+ const d=row.closest('details'); if(d)d.open=true;
+ row.hidden=false; row.classList.add('lit');
+}));
+</script></body></html>

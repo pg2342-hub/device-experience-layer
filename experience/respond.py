@@ -17,9 +17,14 @@ EFFORT = os.environ.get("EXPERIENCE_EFFORT", "low")
 PRICE_IN, PRICE_OUT, PRICE_CACHE_READ, PRICE_CACHE_WRITE = 4.0 / 1e6, 20.0 / 1e6, 0.40 / 1e6, 5.0 / 1e6
 
 
-def context_block(turn: dict) -> str:
-    """What the device knows this turn: time, device state, memories, and what the person said (or the event)."""
+def context_block(turn: dict, quiet: bool | None = None) -> str:
+    """What the device knows this turn: time, device state, memories, and what the person said (or the event).
+
+    quiet: the layer works out quiet hours from the bundle in code and states it; the model never does clock math.
+    """
     lines = [f"Local time: {turn.get('time', '12:00')}."]
+    if quiet is not None:
+        lines.append("It is quiet hours for this device right now." if quiet else "It is not quiet hours.")
     if turn.get("state"):
         lines.append("Device state: " + "; ".join(f"{k} {v}" for k, v in turn["state"].items()) + ".")
     if turn.get("memories"):
@@ -71,12 +76,14 @@ def reply(bundle: Bundle, turn: dict, client=None, *, system: str | None = None,
     import anthropic
 
     client = client or anthropic.Anthropic(max_retries=4)
+    layer = system is None
     system = system or bundle.raw["system_prompt"]
     schema = bundle.raw["output_schema"]
     acc = {"model": MODEL, "input_tokens": 0, "output_tokens": 0, "cache_read_tokens": 0, "cache_write_tokens": 0, "calls": 0}
     may_be_silent = bool(turn.get("event"))
     t0 = time.time()
-    messages = [{"role": "user", "content": context_block(turn)}]
+    quiet = bundle.in_quiet_hours(turn.get("time", "12:00")) if layer else None
+    messages = [{"role": "user", "content": context_block(turn, quiet)}]
     out = _call(client, system, schema, messages, acc)
     acc["calls"] += 1
     first_violations = violations(bundle, out, may_be_silent=may_be_silent) if guard else []

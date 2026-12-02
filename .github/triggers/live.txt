@@ -1,1 +1,2 @@
 Edit this file to record live persona and memory runs.
+Second pass 2026-12-02T09:28:55Z: quiet hours in code, grounding and proactive rules, slot reuse in the encoder.

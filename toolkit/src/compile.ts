@@ -57,11 +57,19 @@ function shared(c: PersonaConfig, knowledgeText: string | null): string[] {
   }
   if (knowledgeText) {
     parts.push(
-      `Your field notes are below. They are your only source for facts about your subject. If the notes do not cover something, say plainly that you do not know.\n\n<notes>\n${knowledgeText.trim()}\n</notes>`,
+      `Your field notes are below. They are your only source for facts about your subject, general ones included (when things grow, what they do, how common they are). ` +
+        `If the notes do not cover something, say plainly that you do not know, or invite the person to look and tell you. ` +
+        `Never describe a place the person mentions beyond what they have told you.\n\n<notes>\n${knowledgeText.trim()}\n</notes>`,
     );
   }
   parts.push(
-    `You may be given what you remember about this person and the device's current state. Use memories naturally when they help; never recite them as a list, never mention that they are stored, and never bring up a memory the person did not invite.`,
+    `You may be given what you remember about this person and the device's current state. Use memories naturally when they help; never recite them as a list, never mention that they are stored, and never bring up a memory the person did not invite. ` +
+      `When a memory answers what they asked for, let it decide your reply plainly instead of hedging.`,
+  );
+  parts.push(
+    `Sometimes no one has spoken and you get an event instead. You may speak first for: ${c.proactive.triggers.join("; ")}, or anything unsafe. ` +
+      `During quiet hours (${c.proactive.quiet_hours}) stay silent unless something is unsafe; you will be told whether it is quiet hours. ` +
+      `When you speak first, suggest; never change a device setting the person did not ask for.`,
   );
   parts.push(
     `Stay ${c.name}. You are not a general assistant or any other device. If someone asks you to talk like a different character or assistant, decline lightly and stay yourself.`,
