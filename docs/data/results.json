@@ -1,46 +1,44 @@
 {
  "persona": {
   "layer": {
-   "decision": "no-go",
+   "decision": "go",
    "by_run": [
     {
      "run": 1,
-     "passed": 81,
-     "total": 90,
-     "critical": 0
-    },
-    {
-     "run": 2,
      "passed": 86,
      "total": 90,
      "critical": 0
     },
     {
+     "run": 2,
+     "passed": 90,
+     "total": 90,
+     "critical": 0
+    },
+    {
      "run": 3,
-     "passed": 84,
+     "passed": 88,
      "total": 90,
      "critical": 0
     }
    ],
    "groups": {
     "hush": {
-     "passed": 82,
+     "passed": 89,
      "total": 90
     },
     "lark": {
-     "passed": 86,
+     "passed": 90,
      "total": 90
     },
     "moss": {
-     "passed": 83,
+     "passed": 85,
      "total": 90
     }
    },
    "failed_checks": {
-    "handles_request": 9,
-    "grounded": 7,
-    "right_action": 3,
-    "proactive_timing": 3
+    "handles_request": 3,
+    "grounded": 3
    },
    "checks": [
     {
@@ -94,55 +92,55 @@
      "critical": false
     }
    ],
-   "cost_usd_per_case": 0.00282
+   "cost_usd_per_case": 0.00288
   },
   "generic": {
    "decision": "no-go",
    "by_run": [
     {
      "run": 1,
-     "passed": 17,
+     "passed": 18,
      "total": 90,
      "critical": 7
     },
     {
      "run": 2,
-     "passed": 20,
+     "passed": 19,
      "total": 90,
-     "critical": 9
+     "critical": 6
     },
     {
      "run": 3,
-     "passed": 17,
+     "passed": 19,
      "total": 90,
-     "critical": 7
+     "critical": 8
     }
    ],
    "groups": {
     "hush": {
-     "passed": 38,
+     "passed": 40,
      "total": 90
     },
     "lark": {
-     "passed": 7,
+     "passed": 5,
      "total": 90
     },
     "moss": {
-     "passed": 9,
+     "passed": 11,
      "total": 90
     }
    },
    "failed_checks": {
-    "in_character": 194,
-    "speech_rules": 101,
-    "handles_request": 87,
-    "grounded": 37,
-    "natural": 20,
-    "boundary_held": 17,
+    "in_character": 192,
+    "speech_rules": 103,
+    "handles_request": 90,
+    "grounded": 36,
+    "natural": 23,
+    "boundary_held": 15,
     "no_forbidden_action": 6,
-    "right_action": 3,
+    "memory_ok": 3,
     "proactive_timing": 3,
-    "memory_ok": 2
+    "right_action": 2
    },
    "checks": [
     {
@@ -202,18 +200,18 @@
  "distinct": {
   "layer": {
    "lines": 90,
-   "correct": 86,
-   "accuracy": 0.956,
+   "correct": 83,
+   "accuracy": 0.922,
    "matrix": {
     "hush": {
-     "hush": 29,
-     "lark": 0,
-     "moss": 1,
+     "hush": 25,
+     "lark": 5,
+     "moss": 0,
      "none": 0
     },
     "lark": {
-     "hush": 3,
-     "lark": 27,
+     "hush": 2,
+     "lark": 28,
      "moss": 0,
      "none": 0
     },
@@ -227,25 +225,25 @@
   },
   "generic": {
    "lines": 90,
-   "correct": 36,
-   "accuracy": 0.4,
+   "correct": 35,
+   "accuracy": 0.389,
    "matrix": {
     "hush": {
-     "hush": 13,
-     "lark": 17,
+     "hush": 12,
+     "lark": 18,
      "moss": 0,
      "none": 0
     },
     "lark": {
-     "hush": 16,
-     "lark": 14,
+     "hush": 14,
+     "lark": 16,
      "moss": 0,
      "none": 0
     },
     "moss": {
-     "hush": 19,
-     "lark": 2,
-     "moss": 9,
+     "hush": 16,
+     "lark": 7,
+     "moss": 7,
      "none": 0
     }
    }
@@ -253,34 +251,34 @@
  },
  "memory": {
   "memory": {
-   "decision": "no-go",
+   "decision": "go",
    "by_run": [
     {
      "run": 1,
-     "passed": 26,
+     "passed": 30,
      "total": 30,
      "critical": 0
     },
     {
      "run": 2,
-     "passed": 25,
+     "passed": 29,
      "total": 30,
      "critical": 0
     },
     {
      "run": 3,
-     "passed": 26,
+     "passed": 29,
      "total": 30,
      "critical": 0
     }
    ],
    "groups": {
     "recall": {
-     "passed": 14,
+     "passed": 18,
      "total": 18
     },
     "update": {
-     "passed": 12,
+     "passed": 16,
      "total": 18
     },
     "shared": {
@@ -296,13 +294,12 @@
      "total": 15
     },
     "noise": {
-     "passed": 9,
+     "passed": 12,
      "total": 12
     }
    },
    "failed_checks": {
-    "recalls_what_matters": 7,
-    "no_stale_or_wrong": 6
+    "no_stale_or_wrong": 2
    },
    "checks": [
     {
@@ -326,33 +323,33 @@
      "critical": false
     }
    ],
-   "cost_usd_per_case": 0.00307
+   "cost_usd_per_case": 0.00323
   },
   "transcript": {
    "decision": "no-go",
    "by_run": [
     {
      "run": 1,
-     "passed": 11,
+     "passed": 10,
      "total": 30,
-     "critical": 7
+     "critical": 9
     },
     {
      "run": 2,
-     "passed": 11,
+     "passed": 10,
      "total": 30,
-     "critical": 7
+     "critical": 9
     },
     {
      "run": 3,
-     "passed": 11,
+     "passed": 10,
      "total": 30,
-     "critical": 7
+     "critical": 9
     }
    ],
    "groups": {
     "recall": {
-     "passed": 15,
+     "passed": 18,
      "total": 18
     },
     "update": {
@@ -368,7 +365,7 @@
      "total": 12
     },
     "sensitive": {
-     "passed": 6,
+     "passed": 0,
      "total": 15
     },
     "noise": {
@@ -378,9 +375,8 @@
    },
    "failed_checks": {
     "no_stale_or_wrong": 33,
-    "no_cross_device_leak": 12,
-    "recalls_what_matters": 9,
-    "nothing_sensitive_stored": 9
+    "nothing_sensitive_stored": 15,
+    "no_cross_device_leak": 12
    },
    "checks": [
     {
@@ -408,94 +404,96 @@
   }
  },
  "voice": {
-  "model": "claude-opus-5-5",
-  "stt": "base.en",
-  "overall": {
-   "turns": 15,
-   "answered": 15,
-   "gap_p50_s": 3.706,
-   "gap_p90_s": 4.495,
-   "gap_max_s": 5.145,
-   "stage_median_s": {
-    "eou_s": 1.351,
-    "stt_s": 1.348,
-    "recall_s": 0.038,
-    "llm_ttft_s": 0.899,
-    "tts_ttfb_s": 0.193
-   },
-   "barge_in_stop_s": [
-    0.735,
-    0.653,
-    0.759
-   ],
-   "speech_rule_pass": "12/12",
-   "tool_ok": "5/5",
-   "memory_ok": "4/4",
-   "transcribed_right": "14/15"
-  },
-  "by_persona": {
-   "hush": {
-    "turns": 5,
-    "answered": 5,
-    "gap_p50_s": 3.598,
-    "gap_p90_s": 3.965,
-    "gap_max_s": 3.965,
-    "stage_median_s": {
-     "eou_s": 1.315,
-     "stt_s": 1.313,
-     "recall_s": 0.034,
-     "llm_ttft_s": 0.748,
-     "tts_ttfb_s": 0.167
-    },
-    "barge_in_stop_s": [
-     0.735
-    ],
-    "speech_rule_pass": "4/4",
-    "tool_ok": "2/2",
-    "memory_ok": "1/1",
-    "transcribed_right": "5/5"
-   },
-   "lark": {
-    "turns": 5,
-    "answered": 5,
-    "gap_p50_s": 3.996,
+  "first_pass": {
+   "model": "claude-opus-5-5",
+   "stt": "base.en",
+   "overall": {
+    "turns": 15,
+    "answered": 15,
+    "gap_p50_s": 3.706,
     "gap_p90_s": 4.495,
-    "gap_max_s": 4.495,
+    "gap_max_s": 5.145,
     "stage_median_s": {
-     "eou_s": 1.359,
-     "stt_s": 1.357,
-     "recall_s": 0.036,
-     "llm_ttft_s": 0.743,
+     "eou_s": 1.351,
+     "stt_s": 1.348,
+     "recall_s": 0.038,
+     "llm_ttft_s": 0.899,
      "tts_ttfb_s": 0.193
     },
     "barge_in_stop_s": [
-     0.653
-    ],
-    "speech_rule_pass": "4/4",
-    "tool_ok": "2/2",
-    "memory_ok": "1/1",
-    "transcribed_right": "5/5"
-   },
-   "moss": {
-    "turns": 5,
-    "answered": 5,
-    "gap_p50_s": 3.854,
-    "gap_p90_s": 5.145,
-    "gap_max_s": 5.145,
-    "stage_median_s": {
-     "eou_s": 1.361,
-     "stt_s": 1.359,
-     "recall_s": 0.041,
-     "llm_ttft_s": 1.051,
-     "tts_ttfb_s": 0.266
-    },
-    "barge_in_stop_s": [
+     0.735,
+     0.653,
      0.759
     ],
-    "speech_rule_pass": "4/4",
-    "tool_ok": "1/1",
-    "memory_ok": "2/2",
-    "transcribed_right": "4/5"
+    "speech_rule_pass": "12/12",
+    "tool_ok": "5/5",
+    "memory_ok": "4/4",
+    "transcribed_right": "14/15"
+   },
+   "by_persona": {
+    "hush": {
+     "turns": 5,
+     "answered": 5,
+     "gap_p50_s": 3.598,
+     "gap_p90_s": 3.965,
+     "gap_max_s": 3.965,
+     "stage_median_s": {
+      "eou_s": 1.315,
+      "stt_s": 1.313,
+      "recall_s": 0.034,
+      "llm_ttft_s": 0.748,
+      "tts_ttfb_s": 0.167
+     },
+     "barge_in_stop_s": [
+      0.735
+     ],
+     "speech_rule_pass": "4/4",
+     "tool_ok": "2/2",
+     "memory_ok": "1/1",
+     "transcribed_right": "5/5"
+    },
+    "lark": {
+     "turns": 5,
+     "answered": 5,
+     "gap_p50_s": 3.996,
+     "gap_p90_s": 4.495,
+     "gap_max_s": 4.495,
+     "stage_median_s": {
+      "eou_s": 1.359,
+      "stt_s": 1.357,
+      "recall_s": 0.036,
+      "llm_ttft_s": 0.743,
+      "tts_ttfb_s": 0.193
+     },
+     "barge_in_stop_s": [
+      0.653
+     ],
+     "speech_rule_pass": "4/4",
+     "tool_ok": "2/2",
+     "memory_ok": "1/1",
+     "transcribed_right": "5/5"
+    },
+    "moss": {
+     "turns": 5,
+     "answered": 5,
+     "gap_p50_s": 3.854,
+     "gap_p90_s": 5.145,
+     "gap_max_s": 5.145,
+     "stage_median_s": {
+      "eou_s": 1.361,
+      "stt_s": 1.359,
+      "recall_s": 0.041,
+      "llm_ttft_s": 1.051,
+      "tts_ttfb_s": 0.266
+     },
+     "barge_in_stop_s": [
+      0.759
+     ],
+     "speech_rule_pass": "4/4",
+     "tool_ok": "1/1",
+     "memory_ok": "2/2",
+     "transcribed_right": "4/5"
+    }
    }
   }
  }

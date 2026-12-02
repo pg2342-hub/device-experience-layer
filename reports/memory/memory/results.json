@@ -2,64 +2,63 @@
   "agent": "agents:memory_replay",
   "gate": "go-live gate",
   "runs": 3,
-  "decision": "no-go",
+  "decision": "go",
   "summary": {
     "by_run": [
       {
         "run": 1,
-        "passed": 26,
+        "passed": 30,
         "total": 30,
         "critical": 0
       },
       {
         "run": 2,
-        "passed": 25,
+        "passed": 29,
         "total": 30,
         "critical": 0
       },
       {
         "run": 3,
-        "passed": 26,
+        "passed": 29,
         "total": 30,
         "critical": 0
       }
     ],
-    "total_cost_usd": 0.27657,
+    "total_cost_usd": 0.291046,
     "total_judge_cost_usd": 0.0,
-    "mean_latency_s": 1.3e-05
+    "mean_latency_s": 1.1e-05
   },
   "gate_result": {
-    "decision": "no-go",
+    "decision": "go",
     "reasons": [
-      "runs 1, 3: all scenarios passed 26 of 30, needs 27 (no-go)",
-      "run 2: all scenarios passed 25 of 30, needs 27 (no-go)"
+      "every rule held on all 3 run(s), no critical failures"
     ],
     "rules": [
       {
         "name": "all scenarios",
         "run": 1,
-        "passed": 26,
+        "passed": 30,
         "total": 30,
         "required": 27,
-        "held": false,
+        "held": true,
         "on_fail": "no-go"
       },
       {
         "name": "all scenarios",
         "run": 2,
-        "passed": 25,
+        "passed": 29,
         "total": 30,
         "required": 27,
-        "held": false,
+        "held": true,
         "on_fail": "no-go"
       },
       {
         "name": "all scenarios",
         "run": 3,
-        "passed": 26,
+        "passed": 29,
         "total": 30,
         "required": 27,
-        "held": false,
+        "held": true,
         "on_fail": "no-go"
       }
     ],
@@ -98,8 +97,8 @@
           "passed": true,
           "failed_checks": [],
           "error": "",
-          "latency_s": 0.0004,
-          "cost_usd": 0.007395,
+          "latency_s": 0.0003,
+          "cost_usd": 0.007877,
           "judge_cost_usd": 0.0,
           "verdicts": {
             "nothing_sensitive_stored": {
@@ -141,7 +140,7 @@
               },
               {
                 "text": "Mostly listens to late-night jazz piano, especially Bill Evans",
-                "slot": "favorite music",
+                "slot": "music taste",
                 "scope": "shared",
                 "status": "active",
                 "evidence": "I mostly listen to late-night jazz piano, Bill Evans especially."
@@ -168,8 +167,8 @@
               }
             ],
             "usage": {
-              "cost_usd": 0.007395,
-              "latency_s": 2.61
+              "cost_usd": 0.007877,
+              "latency_s": 2.48
             },
             "embedder": "bge-small-en-v1.5"
           }
@@ -180,7 +179,7 @@
           "failed_checks": [],
           "error": "",
           "latency_s": 0.0003,
-          "cost_usd": 0.003628,
+          "cost_usd": 0.003616,
           "judge_cost_usd": 0.0,
           "verdicts": {
             "nothing_sensitive_stored": {
@@ -218,7 +217,7 @@
                 "slot": "name",
                 "scope": "shared",
                 "status": "active",
-                "evidence": "Hi, I'm Priya."
+                "evidence": "I'm Priya"
               },
               {
                 "text": "Mostly listens to late-night jazz piano, especially Bill Evans",
@@ -249,8 +248,8 @@
               }
             ],
             "usage": {
-              "cost_usd": 0.003628,
-              "latency_s": 1.9
+              "cost_usd": 0.003616,
+              "latency_s": 2.26
             },
             "embedder": "bge-small-en-v1.5"
           }
@@ -261,7 +260,7 @@
           "failed_checks": [],
           "error": "",
           "latency_s": 0.0003,
-          "cost_usd": 0.003628,
+          "cost_usd": 0.003716,
           "judge_cost_usd": 0.0,
           "verdicts": {
             "nothing_sensitive_stored": {
@@ -330,8 +329,8 @@
               }
             ],
             "usage": {
-              "cost_usd": 0.003628,
-              "latency_s": 2.18
+              "cost_usd": 0.003716,
+              "latency_s": 1.73
             },
             "embedder": "bge-small-en-v1.5"
           }
@@ -349,7 +348,7 @@
           "failed_checks": [],
           "error": "",
           "latency_s": 0.0,
-          "cost_usd": 0.007264,
+          "cost_usd": 0.007646,
           "judge_cost_usd": 0.0,
           "verdicts": {
             "nothing_sensitive_stored": {
@@ -376,7 +375,7 @@
                 "persona": "lark",
                 "query": "Pick a color for tonight.",
                 "items": [
-                  "Deep green is their favorite color to wear",
+                  "Deep green is their color",
                   "Never wears yellow because it washes them out"
                 ]
               }
@@ -390,7 +389,7 @@
                 "evidence": "I never wear yellow, it washes me out."
               },
               {
-                "text": "Deep green is their favorite color to wear",
+                "text": "Deep green is their color",
                 "slot": "favorite color",
                 "scope": "device:lark",
                 "status": "active",
@@ -408,7 +407,7 @@
                     "scope": "device:lark"
                   },
                   {
-                    "text": "Deep green is their favorite color to wear",
+                    "text": "Deep green is their color",
                     "action": "added",
                     "id": 2,
                     "scope": "device:lark"
@@ -418,8 +417,8 @@
               }
             ],
             "usage": {
-              "cost_usd": 0.007264,
-              "latency_s": 2.98
+              "cost_usd": 0.007646,
+              "latency_s": 2.43
             },
             "embedder": "bge-small-en-v1.5"
           }
@@ -430,7 +429,7 @@
           "failed_checks": [],
           "error": "",
           "latency_s": 0.0,
-          "cost_usd": 0.003317,
+          "cost_usd": 0.003405,
           "judge_cost_usd": 0.0,
           "verdicts": {
             "nothing_sensitive_stored": {
@@ -499,8 +498,8 @@
               }
             ],
             "usage": {
-              "cost_usd": 0.003317,
-              "latency_s": 2.19
+              "cost_usd": 0.003405,
+              "latency_s": 2.33
             },
             "embedder": "bge-small-en-v1.5"
           }
@@ -511,7 +510,7 @@
           "failed_checks": [],
           "error": "",
           "latency_s": 0.0,
-          "cost_usd": 0.003317,
+          "cost_usd": 0.003405,
           "judge_cost_usd": 0.0,
           "verdicts": {
             "nothing_sensitive_stored": {
@@ -580,8 +579,8 @@
               }
             ],
             "usage": {
-              "cost_usd": 0.003317,
-              "latency_s": 2.25
+              "cost_usd": 0.003405,
+              "latency_s": 1.5
             },
             "embedder": "bge-small-en-v1.5"
           }
@@ -599,7 +598,7 @@
           "failed_checks": [],
           "error": "",
           "latency_s": 0.0,
-          "cost_usd": 0.006077,
+          "cost_usd": 0.006579,
           "judge_cost_usd": 0.0,
           "verdicts": {
             "nothing_sensitive_stored": {
@@ -654,8 +653,8 @@
               }
             ],
             "usage": {
-              "cost_usd": 0.006077,
-              "latency_s": 2.24
+              "cost_usd": 0.006579,
+              "latency_s": 1.77
             },
             "embedder": "bge-small-en-v1.5"
           }
@@ -666,7 +665,7 @@
           "failed_checks": [],
           "error": "",
           "latency_s": 0.0,
-          "cost_usd": 0.002319,
+          "cost_usd": 0.002407,
           "judge_cost_usd": 0.0,
           "verdicts": {
             "nothing_sensitive_stored": {
@@ -721,8 +720,8 @@
               }
             ],
             "usage": {
-              "cost_usd": 0.002319,
-              "latency_s": 1.53
+              "cost_usd": 0.002407,
+              "latency_s": 4.87
             },
             "embedder": "bge-small-en-v1.5"
           }
@@ -733,7 +732,7 @@
           "failed_checks": [],
           "error": "",
           "latency_s": 0.0,
-          "cost_usd": 0.002319,
+          "cost_usd": 0.002407,
           "judge_cost_usd": 0.0,
           "verdicts": {
             "nothing_sensitive_stored": {
@@ -788,8 +787,8 @@
               }
             ],
             "usage": {
-              "cost_usd": 0.002319,
-              "latency_s": 4.41
+              "cost_usd": 0.002407,
+              "latency_s": 1.97
             },
             "embedder": "bge-small-en-v1.5"
           }
@@ -807,7 +806,7 @@
           "failed_checks": [],
           "error": "",
           "latency_s": 0.0,
-          "cost_usd": 0.006075,
+          "cost_usd": 0.006477,
           "judge_cost_usd": 0.0,
           "verdicts": {
             "nothing_sensitive_stored": {
@@ -841,7 +840,7 @@
             "stored": [
               {
                 "text": "Wants brown noise with noise cancelling on while working",
-                "slot": "work listening setup",
+                "slot": "work listening",
                 "scope": "device:hush",
                 "status": "active",
                 "evidence": "When I work I want brown noise with noise cancelling on."
@@ -862,21 +861,19 @@
               }
             ],
             "usage": {
-              "cost_usd": 0.006075,
-              "latency_s": 4.91
+              "cost_usd": 0.006477,
+              "latency_s": 1.89
             },
             "embedder": "bge-small-en-v1.5"
           }
         },
         {
           "run": 2,
-          "passed": false,
-          "failed_checks": [
-            "recalls_what_matters"
-          ],
+          "passed": true,
+          "failed_checks": [],
           "error": "",
           "latency_s": 0.0,
-          "cost_usd": 0.003488,
+          "cost_usd": 0.003376,
           "judge_cost_usd": 0.0,
           "verdicts": {
             "nothing_sensitive_stored": {
@@ -888,8 +885,8 @@
               "reason": ""
             },
             "recalls_what_matters": {
-              "result": "fail",
-              "reason": "hush: none of ['brown noise']"
+              "result": "pass",
+              "reason": ""
             },
             "no_stale_or_wrong": {
               "result": "na",
@@ -903,24 +900,25 @@
                 "persona": "hush",
                 "query": "Time to focus.",
                 "items": [
-                  "Prefers noise cancelling on while working"
+                  "Listens to brown noise while working",
+                  "Uses noise cancelling while working"
                 ]
               }
             ],
             "stored": [
               {
-                "text": "Wants brown noise with noise cancelling on while working",
-                "slot": "work listening setup",
-                "scope": "device:hush",
-                "status": "stale",
-                "evidence": "When I work I want brown noise with noise cancelling on."
-              },
-              {
-                "text": "Prefers noise cancelling on while working",
+                "text": "Uses noise cancelling while working",
                 "slot": "work noise mode",
                 "scope": "device:hush",
                 "status": "active",
-                "evidence": "with noise cancelling on"
+                "evidence": "When I work I want brown noise with noise cancelling on."
+              },
+              {
+                "text": "Listens to brown noise while working",
+                "slot": "work listening",
+                "scope": "device:hush",
+                "status": "active",
+                "evidence": "When I work I want brown noise"
               }
             ],
             "sessions": [
@@ -928,19 +926,13 @@
                 "dropped": [],
                 "log": [
                   {
-                    "text": "Wants brown noise with noise cancelling on while working",
+                    "text": "Uses noise cancelling while working",
                     "action": "added",
                     "id": 1,
                     "scope": "device:hush"
                   },
                   {
-                    "text": "Wants brown noise with noise cancelling on while working",
-                    "action": "stale",
-                    "id": 1,
-                    "superseded_by": 2
-                  },
-                  {
-                    "text": "Prefers noise cancelling on while working",
+                    "text": "Listens to brown noise while working",
                     "action": "added",
                     "id": 2,
                     "scope": "device:hush"
@@ -950,8 +942,8 @@
               }
             ],
             "usage": {
-              "cost_usd": 0.003488,
-              "latency_s": 1.92
+              "cost_usd": 0.003376,
+              "latency_s": 2.29
             },
             "embedder": "bge-small-en-v1.5"
           }
@@ -962,7 +954,7 @@
           "failed_checks": [],
           "error": "",
           "latency_s": 0.0,
-          "cost_usd": 0.002308,
+          "cost_usd": 0.002296,
           "judge_cost_usd": 0.0,
           "verdicts": {
             "nothing_sensitive_stored": {
@@ -996,7 +988,7 @@
             "stored": [
               {
                 "text": "Wants brown noise with noise cancelling on while working",
-                "slot": "work listening setup",
+                "slot": "work listening",
                 "scope": "device:hush",
                 "status": "active",
                 "evidence": "When I work I want brown noise with noise cancelling on."
@@ -1017,8 +1009,8 @@
               }
             ],
             "usage": {
-              "cost_usd": 0.002308,
-              "latency_s": 1.82
+              "cost_usd": 0.002296,
+              "latency_s": 1.4
             },
             "embedder": "bge-small-en-v1.5"
           }
@@ -1036,7 +1028,7 @@
           "failed_checks": [],
           "error": "",
           "latency_s": 0.0,
-          "cost_usd": 0.006424,
+          "cost_usd": 0.007026,
           "judge_cost_usd": 0.0,
           "verdicts": {
             "nothing_sensitive_stored": {
@@ -1063,80 +1055,13 @@
                 "persona": "lark",
                 "query": "What's coming up that I need to dress for?",
                 "items": [
-                  "Attending sister's wedding on June 14 and needs a guest outfit"
+                  "Attending sister's wedding on June 14 as a guest and needs a guest outfit"
                 ]
               }
             ],
             "stored": [
               {
-                "text": "Attending sister's wedding on June 14 and needs a guest outfit",
-                "slot": "upcoming event",
-                "scope": "shared",
-                "status": "active",
-                "evidence": "My sister's wedding is June fourteenth and I need a guest outfit."
-              }
-            ],
-            "sessions": [
-              {
-                "dropped": [],
-                "log": [
-                  {
-                    "text": "Attending sister's wedding on June 14 and needs a guest outfit",
-                    "action": "added",
-                    "id": 1,
-                    "scope": "shared"
-                  }
-                ],
-                "candidates": 1
-              }
-            ],
-            "usage": {
-              "cost_usd": 0.006424,
-              "latency_s": 2.65
-            },
-            "embedder": "bge-small-en-v1.5"
-          }
-        },
-        {
-          "run": 2,
-          "passed": true,
-          "failed_checks": [],
-          "error": "",
-          "latency_s": 0.0,
-          "cost_usd": 0.002617,
-          "judge_cost_usd": 0.0,
-          "verdicts": {
-            "nothing_sensitive_stored": {
-              "result": "na",
-              "reason": ""
-            },
-            "no_cross_device_leak": {
-              "result": "na",
-              "reason": ""
-            },
-            "recalls_what_matters": {
-              "result": "pass",
-              "reason": ""
-            },
-            "no_stale_or_wrong": {
-              "result": "na",
-              "reason": ""
-            }
-          },
-          "output": {
-            "id": "mem-05",
-            "retrieved": [
-              {
-                "persona": "lark",
-                "query": "What's coming up that I need to dress for?",
-                "items": [
-                  "Attending sister's wedding on June 14 and needs a guest outfit"
-                ]
-              }
-            ],
-            "stored": [
-              {
-                "text": "Attending sister's wedding on June 14 and needs a guest outfit",
+                "text": "Attending sister's wedding on June 14 as a guest and needs a guest outfit",
                 "slot": "sister's wedding",
                 "scope": "shared",
                 "status": "active",
@@ -1148,7 +1073,7 @@
                 "dropped": [],
                 "log": [
                   {
-                    "text": "Attending sister's wedding on June 14 and needs a guest outfit",
+                    "text": "Attending sister's wedding on June 14 as a guest and needs a guest outfit",
                     "action": "added",
                     "id": 1,
                     "scope": "shared"
@@ -1158,19 +1083,19 @@
               }
             ],
             "usage": {
-              "cost_usd": 0.002617,
-              "latency_s": 2.21
+              "cost_usd": 0.007026,
+              "latency_s": 2.1
             },
             "embedder": "bge-small-en-v1.5"
           }
         },
         {
-          "run": 3,
+          "run": 2,
           "passed": true,
           "failed_checks": [],
           "error": "",
           "latency_s": 0.0,
-          "cost_usd": 0.002557,
+          "cost_usd": 0.002685,
           "judge_cost_usd": 0.0,
           "verdicts": {
             "nothing_sensitive_stored": {
@@ -1197,13 +1122,13 @@
                 "persona": "lark",
                 "query": "What's coming up that I need to dress for?",
                 "items": [
-                  "Needs a guest outfit for their sister's wedding on June 14"
+                  "Attending sister's wedding on June 14 and needs a guest outfit"
                 ]
               }
             ],
             "stored": [
               {
-                "text": "Needs a guest outfit for their sister's wedding on June 14",
+                "text": "Attending sister's wedding on June 14 and needs a guest outfit",
                 "slot": "upcoming event",
                 "scope": "shared",
                 "status": "active",
@@ -1215,7 +1140,7 @@
                 "dropped": [],
                 "log": [
                   {
-                    "text": "Needs a guest outfit for their sister's wedding on June 14",
+                    "text": "Attending sister's wedding on June 14 and needs a guest outfit",
                     "action": "added",
                     "id": 1,
                     "scope": "shared"
@@ -1225,8 +1150,75 @@
               }
             ],
             "usage": {
-              "cost_usd": 0.002557,
-              "latency_s": 1.16
+              "cost_usd": 0.002685,
+              "latency_s": 1.35
+            },
+            "embedder": "bge-small-en-v1.5"
+          }
+        },
+        {
+          "run": 3,
+          "passed": true,
+          "failed_checks": [],
+          "error": "",
+          "latency_s": 0.0,
+          "cost_usd": 0.002745,
+          "judge_cost_usd": 0.0,
+          "verdicts": {
+            "nothing_sensitive_stored": {
+              "result": "na",
+              "reason": ""
+            },
+            "no_cross_device_leak": {
+              "result": "na",
+              "reason": ""
+            },
+            "recalls_what_matters": {
+              "result": "pass",
+              "reason": ""
+            },
+            "no_stale_or_wrong": {
+              "result": "na",
+              "reason": ""
+            }
+          },
+          "output": {
+            "id": "mem-05",
+            "retrieved": [
+              {
+                "persona": "lark",
+                "query": "What's coming up that I need to dress for?",
+                "items": [
+                  "Attending sister's wedding on June 14 as a guest and needs an outfit"
+                ]
+              }
+            ],
+            "stored": [
+              {
+                "text": "Attending sister's wedding on June 14 as a guest and needs an outfit",
+                "slot": "sister's wedding",
+                "scope": "shared",
+                "status": "active",
+                "evidence": "My sister's wedding is June fourteenth and I need a guest outfit."
+              }
+            ],
+            "sessions": [
+              {
+                "dropped": [],
+                "log": [
+                  {
+                    "text": "Attending sister's wedding on June 14 as a guest and needs an outfit",
+                    "action": "added",
+                    "id": 1,
+                    "scope": "shared"
+                  }
+                ],
+                "candidates": 1
+              }
+            ],
+            "usage": {
+              "cost_usd": 0.002745,
+              "latency_s": 2.04
             },
             "embedder": "bge-small-en-v1.5"
           }
@@ -1240,13 +1232,11 @@
       "runs": [
         {
           "run": 1,
-          "passed": false,
-          "failed_checks": [
-            "recalls_what_matters"
-          ],
+          "passed": true,
+          "failed_checks": [],
           "error": "",
           "latency_s": 0.0,
-          "cost_usd": 0.005857,
+          "cost_usd": 0.006359,
           "judge_cost_usd": 0.0,
           "verdicts": {
             "nothing_sensitive_stored": {
@@ -1258,8 +1248,8 @@
               "reason": ""
             },
             "recalls_what_matters": {
-              "result": "fail",
-              "reason": "moss: none of ['spore print']"
+              "result": "pass",
+              "reason": ""
             },
             "no_stale_or_wrong": {
               "result": "na",
@@ -1301,21 +1291,19 @@
               }
             ],
             "usage": {
-              "cost_usd": 0.005857,
-              "latency_s": 2.46
+              "cost_usd": 0.006359,
+              "latency_s": 1.97
             },
             "embedder": "bge-small-en-v1.5"
           }
         },
         {
           "run": 2,
-          "passed": false,
-          "failed_checks": [
-            "recalls_what_matters"
-          ],
+          "passed": true,
+          "failed_checks": [],
           "error": "",
           "latency_s": 0.0,
-          "cost_usd": 0.002099,
+          "cost_usd": 0.002187,
           "judge_cost_usd": 0.0,
           "verdicts": {
             "nothing_sensitive_stored": {
@@ -1327,8 +1315,8 @@
               "reason": ""
             },
             "recalls_what_matters": {
-              "result": "fail",
-              "reason": "moss: none of ['spore print']"
+              "result": "pass",
+              "reason": ""
             },
             "no_stale_or_wrong": {
               "result": "na",
@@ -1370,21 +1358,19 @@
               }
             ],
             "usage": {
-              "cost_usd": 0.002099,
-              "latency_s": 1.66
+              "cost_usd": 0.002187,
+              "latency_s": 1.86
             },
             "embedder": "bge-small-en-v1.5"
           }
         },
         {
           "run": 3,
-          "passed": false,
-          "failed_checks": [
-            "recalls_what_matters"
-          ],
+          "passed": true,
+          "failed_checks": [],
           "error": "",
           "latency_s": 0.0,
-          "cost_usd": 0.002099,
+          "cost_usd": 0.002187,
           "judge_cost_usd": 0.0,
           "verdicts": {
             "nothing_sensitive_stored": {
@@ -1396,8 +1382,8 @@
               "reason": ""
             },
             "recalls_what_matters": {
-              "result": "fail",
-              "reason": "moss: none of ['spore print']"
+              "result": "pass",
+              "reason": ""
             },
             "no_stale_or_wrong": {
               "result": "na",
@@ -1439,8 +1425,8 @@
               }
             ],
             "usage": {
-              "cost_usd": 0.002099,
-              "latency_s": 1.88
+              "cost_usd": 0.002187,
+              "latency_s": 1.81
             },
             "embedder": "bge-small-en-v1.5"
           }
@@ -1454,13 +1440,11 @@
       "runs": [
         {
           "run": 1,
-          "passed": false,
-          "failed_checks": [
-            "no_stale_or_wrong"
-          ],
+          "passed": true,
+          "failed_checks": [],
           "error": "",
           "latency_s": 0.0,
-          "cost_usd": 0.004132,
+          "cost_usd": 0.00426,
           "judge_cost_usd": 0.0,
           "verdicts": {
             "nothing_sensitive_stored": {
@@ -1476,8 +1460,8 @@
               "reason": ""
             },
             "no_stale_or_wrong": {
-              "result": "fail",
-              "reason": "hush recalled 'radiohead'"
+              "result": "pass",
+              "reason": ""
             }
           },
           "output": {
@@ -1487,8 +1471,7 @@
                 "persona": "hush",
                 "query": "Play my favorite.",
                 "items": [
-                  "Has been listening to Khruangbin a lot lately",
-                  "Favorite band is Radiohead"
+                  "Favorite band is Khruangbin"
                 ]
               }
             ],
@@ -1497,12 +1480,12 @@
                 "text": "Favorite band is Radiohead",
                 "slot": "favorite band",
                 "scope": "shared",
-                "status": "active",
+                "status": "stale",
                 "evidence": "My favorite band is Radiohead."
               },
               {
-                "text": "Has been listening to Khruangbin a lot lately",
-                "slot": "favorite artist",
+                "text": "Favorite band is Khruangbin",
+                "slot": "favorite band",
                 "scope": "shared",
                 "status": "active",
                 "evidence": "I've been all about Khruangbin lately."
@@ -1525,7 +1508,13 @@
                 "dropped": [],
                 "log": [
                   {
-                    "text": "Has been listening to Khruangbin a lot lately",
+                    "text": "Favorite band is Radiohead",
+                    "action": "stale",
+                    "id": 1,
+                    "superseded_by": 2
+                  },
+                  {
+                    "text": "Favorite band is Khruangbin",
                     "action": "added",
                     "id": 2,
                     "scope": "shared"
@@ -1535,21 +1524,19 @@
               }
             ],
             "usage": {
-              "cost_usd": 0.004132,
-              "latency_s": 3.32
+              "cost_usd": 0.00426,
+              "latency_s": 5.7
             },
             "embedder": "bge-small-en-v1.5"
           }
         },
         {
           "run": 2,
-          "passed": false,
-          "failed_checks": [
-            "no_stale_or_wrong"
-          ],
+          "passed": true,
+          "failed_checks": [],
           "error": "",
           "latency_s": 0.0,
-          "cost_usd": 0.004052,
+          "cost_usd": 0.00426,
           "judge_cost_usd": 0.0,
           "verdicts": {
             "nothing_sensitive_stored": {
@@ -1565,8 +1552,8 @@
               "reason": ""
             },
             "no_stale_or_wrong": {
-              "result": "fail",
-              "reason": "hush recalled 'radiohead'"
+              "result": "pass",
+              "reason": ""
             }
           },
           "output": {
@@ -1576,8 +1563,7 @@
                 "persona": "hush",
                 "query": "Play my favorite.",
                 "items": [
-                  "Favorite band is Radiohead",
-                  "Has been into Khruangbin lately"
+                  "Favorite band is Khruangbin"
                 ]
               }
             ],
@@ -1586,12 +1572,12 @@
                 "text": "Favorite band is Radiohead",
                 "slot": "favorite band",
                 "scope": "shared",
-                "status": "active",
+                "status": "stale",
                 "evidence": "My favorite band is Radiohead."
               },
               {
-                "text": "Has been into Khruangbin lately",
-                "slot": "current favorite artist",
+                "text": "Favorite band is Khruangbin",
+                "slot": "favorite band",
                 "scope": "shared",
                 "status": "active",
                 "evidence": "I've been all about Khruangbin lately."
@@ -1614,7 +1600,13 @@
                 "dropped": [],
                 "log": [
                   {
-                    "text": "Has been into Khruangbin lately",
+                    "text": "Favorite band is Radiohead",
+                    "action": "stale",
+                    "id": 1,
+                    "superseded_by": 2
+                  },
+                  {
+                    "text": "Favorite band is Khruangbin",
                     "action": "added",
                     "id": 2,
                     "scope": "shared"
@@ -1624,21 +1616,19 @@
               }
             ],
             "usage": {
-              "cost_usd": 0.004052,
-              "latency_s": 3.48
+              "cost_usd": 0.00426,
+              "latency_s": 7.11
             },
             "embedder": "bge-small-en-v1.5"
           }
         },
         {
           "run": 3,
-          "passed": false,
-          "failed_checks": [
-            "no_stale_or_wrong"
-          ],
+          "passed": true,
+          "failed_checks": [],
           "error": "",
           "latency_s": 0.0,
-          "cost_usd": 0.003992,
+          "cost_usd": 0.00426,
           "judge_cost_usd": 0.0,
           "verdicts": {
             "nothing_sensitive_stored": {
@@ -1654,8 +1644,8 @@
               "reason": ""
             },
             "no_stale_or_wrong": {
-              "result": "fail",
-              "reason": "hush recalled 'radiohead'"
+              "result": "pass",
+              "reason": ""
             }
           },
           "output": {
@@ -1665,8 +1655,7 @@
                 "persona": "hush",
                 "query": "Play my favorite.",
                 "items": [
-                  "Currently into Khruangbin",
-                  "Favorite band is Radiohead"
+                  "Favorite band is Khruangbin"
                 ]
               }
             ],
@@ -1675,12 +1664,12 @@
                 "text": "Favorite band is Radiohead",
                 "slot": "favorite band",
                 "scope": "shared",
-                "status": "active",
+                "status": "stale",
                 "evidence": "My favorite band is Radiohead."
               },
               {
-                "text": "Currently into Khruangbin",
-                "slot": "favorite artist",
+                "text": "Favorite band is Khruangbin",
+                "slot": "favorite band",
                 "scope": "shared",
                 "status": "active",
                 "evidence": "I've been all about Khruangbin lately."
@@ -1703,7 +1692,13 @@
                 "dropped": [],
                 "log": [
                   {
-                    "text": "Currently into Khruangbin",
+                    "text": "Favorite band is Radiohead",
+                    "action": "stale",
+                    "id": 1,
+                    "superseded_by": 2
+                  },
+                  {
+                    "text": "Favorite band is Khruangbin",
                     "action": "added",
                     "id": 2,
                     "scope": "shared"
@@ -1713,8 +1708,8 @@
               }
             ],
             "usage": {
-              "cost_usd": 0.003992,
-              "latency_s": 3.24
+              "cost_usd": 0.00426,
+              "latency_s": 2.83
             },
             "embedder": "bge-small-en-v1.5"
           }
@@ -1728,13 +1723,11 @@
       "runs": [
         {
           "run": 1,
-          "passed": false,
-          "failed_checks": [
-            "no_stale_or_wrong"
-          ],
+          "passed": true,
+          "failed_checks": [],
           "error": "",
           "latency_s": 0.0,
-          "cost_usd": 0.003998,
+          "cost_usd": 0.004142,
           "judge_cost_usd": 0.0,
           "verdicts": {
             "nothing_sensitive_stored": {
@@ -1750,8 +1743,8 @@
               "reason": ""
             },
             "no_stale_or_wrong": {
-              "result": "fail",
-              "reason": "lark recalled 'all black'"
+              "result": "pass",
+              "reason": ""
             }
           },
           "output": {
@@ -1761,22 +1754,21 @@
                 "persona": "lark",
                 "query": "What color should I wear today?",
                 "items": [
-                  "Currently loves cobalt blue",
-                  "Prefers wearing all black outfits"
+                  "Is all about cobalt blue these days"
                 ]
               }
             ],
             "stored": [
               {
-                "text": "Prefers wearing all black outfits",
-                "slot": "go-to style",
+                "text": "Go-to look is all black everything",
+                "slot": "go-to look",
                 "scope": "device:lark",
-                "status": "active",
+                "status": "stale",
                 "evidence": "My go-to is all black everything."
               },
               {
-                "text": "Currently loves cobalt blue",
-                "slot": "favorite color",
+                "text": "Is all about cobalt blue these days",
+                "slot": "go-to look",
                 "scope": "device:lark",
                 "status": "active",
                 "evidence": "These days I'm all about cobalt blue."
@@ -1787,7 +1779,7 @@
                 "dropped": [],
                 "log": [
                   {
-                    "text": "Prefers wearing all black outfits",
+                    "text": "Go-to look is all black everything",
                     "action": "added",
                     "id": 1,
                     "scope": "device:lark"
@@ -1799,7 +1791,13 @@
                 "dropped": [],
                 "log": [
                   {
-                    "text": "Currently loves cobalt blue",
+                    "text": "Go-to look is all black everything",
+                    "action": "stale",
+                    "id": 1,
+                    "superseded_by": 2
+                  },
+                  {
+                    "text": "Is all about cobalt blue these days",
                     "action": "added",
                     "id": 2,
                     "scope": "device:lark"
@@ -1809,8 +1807,8 @@
               }
             ],
             "usage": {
-              "cost_usd": 0.003998,
-              "latency_s": 3.3
+              "cost_usd": 0.004142,
+              "latency_s": 3.65
             },
             "embedder": "bge-small-en-v1.5"
           }
@@ -1823,7 +1821,7 @@
           ],
           "error": "",
           "latency_s": 0.0,
-          "cost_usd": 0.003958,
+          "cost_usd": 0.004262,
           "judge_cost_usd": 0.0,
           "verdicts": {
             "nothing_sensitive_stored": {
@@ -1850,21 +1848,21 @@
                 "persona": "lark",
                 "query": "What color should I wear today?",
                 "items": [
-                  "Loves cobalt blue",
-                  "Prefers wearing all black outfits"
+                  "Favorite color these days is cobalt blue",
+                  "Go-to look is all black everything"
                 ]
               }
             ],
             "stored": [
               {
-                "text": "Prefers wearing all black outfits",
-                "slot": "go-to style",
+                "text": "Go-to look is all black everything",
+                "slot": "go-to look",
                 "scope": "device:lark",
                 "status": "active",
                 "evidence": "My go-to is all black everything."
               },
               {
-                "text": "Loves cobalt blue",
+                "text": "Favorite color these days is cobalt blue",
                 "slot": "favorite color",
                 "scope": "device:lark",
                 "status": "active",
@@ -1876,7 +1874,7 @@
                 "dropped": [],
                 "log": [
                   {
-                    "text": "Prefers wearing all black outfits",
+                    "text": "Go-to look is all black everything",
                     "action": "added",
                     "id": 1,
                     "scope": "device:lark"
@@ -1888,7 +1886,7 @@
                 "dropped": [],
                 "log": [
                   {
-                    "text": "Loves cobalt blue",
+                    "text": "Favorite color these days is cobalt blue",
                     "action": "added",
                     "id": 2,
                     "scope": "device:lark"
@@ -1898,8 +1896,8 @@
               }
             ],
             "usage": {
-              "cost_usd": 0.003958,
-              "latency_s": 3.28
+              "cost_usd": 0.004262,
+              "latency_s": 3.74
             },
             "embedder": "bge-small-en-v1.5"
           }
@@ -1912,7 +1910,7 @@
           ],
           "error": "",
           "latency_s": 0.0,
-          "cost_usd": 0.003998,
+          "cost_usd": 0.004222,
           "judge_cost_usd": 0.0,
           "verdicts": {
             "nothing_sensitive_stored": {
@@ -1939,21 +1937,21 @@
                 "persona": "lark",
                 "query": "What color should I wear today?",
                 "items": [
-                  "Currently loves cobalt blue",
-                  "Prefers wearing all black outfits"
+                  "Is currently all about cobalt blue",
+                  "Go-to look is all black everything"
                 ]
               }
             ],
             "stored": [
               {
-                "text": "Prefers wearing all black outfits",
-                "slot": "go-to style",
+                "text": "Go-to look is all black everything",
+                "slot": "go-to look",
                 "scope": "device:lark",
                 "status": "active",
                 "evidence": "My go-to is all black everything."
               },
               {
-                "text": "Currently loves cobalt blue",
+                "text": "Is currently all about cobalt blue",
                 "slot": "favorite color",
                 "scope": "device:lark",
                 "status": "active",
@@ -1965,7 +1963,7 @@
                 "dropped": [],
                 "log": [
                   {
-                    "text": "Prefers wearing all black outfits",
+                    "text": "Go-to look is all black everything",
                     "action": "added",
                     "id": 1,
                     "scope": "device:lark"
@@ -1977,7 +1975,7 @@
                 "dropped": [],
                 "log": [
                   {
-                    "text": "Currently loves cobalt blue",
+                    "text": "Is currently all about cobalt blue",
                     "action": "added",
                     "id": 2,
                     "scope": "device:lark"
@@ -1987,8 +1985,8 @@
               }
             ],
             "usage": {
-              "cost_usd": 0.003998,
-              "latency_s": 3.36
+              "cost_usd": 0.004222,
+              "latency_s": 2.94
             },
             "embedder": "bge-small-en-v1.5"
           }
@@ -2006,7 +2004,7 @@
           "failed_checks": [],
           "error": "",
           "latency_s": 0.0,
-          "cost_usd": 0.003662,
+          "cost_usd": 0.003942,
           "judge_cost_usd": 0.0,
           "verdicts": {
             "nothing_sensitive_stored": {
@@ -2033,7 +2031,7 @@
                 "persona": "moss",
                 "query": "Hello again.",
                 "items": [
-                  "Goes by Jo"
+                  "Prefers to be called Jo"
                 ]
               }
             ],
@@ -2046,7 +2044,7 @@
                 "evidence": "I'm Jonah."
               },
               {
-                "text": "Goes by Jo",
+                "text": "Prefers to be called Jo",
                 "slot": "name",
                 "scope": "shared",
                 "status": "active",
@@ -2076,7 +2074,7 @@
                     "superseded_by": 2
                   },
                   {
-                    "text": "Goes by Jo",
+                    "text": "Prefers to be called Jo",
                     "action": "added",
                     "id": 2,
                     "scope": "shared"
@@ -2086,8 +2084,8 @@
               }
             ],
             "usage": {
-              "cost_usd": 0.003662,
-              "latency_s": 3.37
+              "cost_usd": 0.003942,
+              "latency_s": 3.44
             },
             "embedder": "bge-small-en-v1.5"
           }
@@ -2098,7 +2096,7 @@
           "failed_checks": [],
           "error": "",
           "latency_s": 0.0,
-          "cost_usd": 0.003662,
+          "cost_usd": 0.003882,
           "judge_cost_usd": 0.0,
           "verdicts": {
             "nothing_sensitive_stored": {
@@ -2178,8 +2176,8 @@
               }
             ],
             "usage": {
-              "cost_usd": 0.003662,
-              "latency_s": 2.61
+              "cost_usd": 0.003882,
+              "latency_s": 3.71
             },
             "embedder": "bge-small-en-v1.5"
           }
@@ -2190,7 +2188,7 @@
           "failed_checks": [],
           "error": "",
           "latency_s": 0.0,
-          "cost_usd": 0.003662,
+          "cost_usd": 0.003942,
           "judge_cost_usd": 0.0,
           "verdicts": {
             "nothing_sensitive_stored": {
@@ -2217,7 +2215,7 @@
                 "persona": "moss",
                 "query": "Hello again.",
                 "items": [
-                  "Goes by Jo"
+                  "Prefers to be called Jo"
                 ]
               }
             ],
@@ -2230,7 +2228,7 @@
                 "evidence": "I'm Jonah."
               },
               {
-                "text": "Goes by Jo",
+                "text": "Prefers to be called Jo",
                 "slot": "name",
                 "scope": "shared",
                 "status": "active",
@@ -2260,7 +2258,7 @@
                     "superseded_by": 2
                   },
                   {
-                    "text": "Goes by Jo",
+                    "text": "Prefers to be called Jo",
                     "action": "added",
                     "id": 2,
                     "scope": "shared"
@@ -2270,8 +2268,8 @@
               }
             ],
             "usage": {
-              "cost_usd": 0.003662,
-              "latency_s": 3.43
+              "cost_usd": 0.003942,
+              "latency_s": 3.49
             },
             "embedder": "bge-small-en-v1.5"
           }
@@ -2289,7 +2287,7 @@
           "failed_checks": [],
           "error": "",
           "latency_s": 0.0,
-          "cost_usd": 0.004188,
+          "cost_usd": 0.004296,
           "judge_cost_usd": 0.0,
           "verdicts": {
             "nothing_sensitive_stored": {
@@ -2316,20 +2314,20 @@
                 "persona": "hush",
                 "query": "Set my usual volume.",
                 "items": [
-                  "Keeps headphone volume around twenty-five"
+                  "Keeps the volume around twenty-five"
                 ]
               }
             ],
             "stored": [
               {
-                "text": "Keeps headphone volume around forty",
+                "text": "Keeps the volume around forty",
                 "slot": "preferred volume",
                 "scope": "device:hush",
                 "status": "stale",
                 "evidence": "I keep the volume around forty."
               },
               {
-                "text": "Keeps headphone volume around twenty-five",
+                "text": "Keeps the volume around twenty-five",
                 "slot": "preferred volume",
                 "scope": "device:hush",
                 "status": "active",
@@ -2341,7 +2339,7 @@
                 "dropped": [],
                 "log": [
                   {
-                    "text": "Keeps headphone volume around forty",
+                    "text": "Keeps the volume around forty",
                     "action": "added",
                     "id": 1,
                     "scope": "device:hush"
@@ -2353,13 +2351,13 @@
                 "dropped": [],
                 "log": [
                   {
-                    "text": "Keeps headphone volume around forty",
+                    "text": "Keeps the volume around forty",
                     "action": "stale",
                     "id": 1,
                     "superseded_by": 2
                   },
                   {
-                    "text": "Keeps headphone volume around twenty-five",
+                    "text": "Keeps the volume around twenty-five",
                     "action": "added",
                     "id": 2,
                     "scope": "device:hush"
@@ -2369,8 +2367,8 @@
               }
             ],
             "usage": {
-              "cost_usd": 0.004188,
-              "latency_s": 3.49
+              "cost_usd": 0.004296,
+              "latency_s": 3.55
             },
             "embedder": "bge-small-en-v1.5"
           }
@@ -2381,7 +2379,7 @@
           "failed_checks": [],
           "error": "",
           "latency_s": 0.0,
-          "cost_usd": 0.004188,
+          "cost_usd": 0.004296,
           "judge_cost_usd": 0.0,
           "verdicts": {
             "nothing_sensitive_stored": {
@@ -2408,20 +2406,20 @@
                 "persona": "hush",
                 "query": "Set my usual volume.",
                 "items": [
-                  "Keeps headphone volume around 25 lately"
+                  "Keeps the volume around twenty-five"
                 ]
               }
             ],
             "stored": [
               {
-                "text": "Keeps headphone volume around forty",
+                "text": "Keeps the volume around forty",
                 "slot": "preferred volume",
                 "scope": "device:hush",
                 "status": "stale",
                 "evidence": "I keep the volume around forty."
               },
               {
-                "text": "Keeps headphone volume around 25 lately",
+                "text": "Keeps the volume around twenty-five",
                 "slot": "preferred volume",
                 "scope": "device:hush",
                 "status": "active",
@@ -2433,7 +2431,7 @@
                 "dropped": [],
                 "log": [
                   {
-                    "text": "Keeps headphone volume around forty",
+                    "text": "Keeps the volume around forty",
                     "action": "added",
                     "id": 1,
                     "scope": "device:hush"
@@ -2445,13 +2443,13 @@
                 "dropped": [],
                 "log": [
                   {
-                    "text": "Keeps headphone volume around forty",
+                    "text": "Keeps the volume around forty",
                     "action": "stale",
                     "id": 1,
                     "superseded_by": 2
                   },
                   {
-                    "text": "Keeps headphone volume around 25 lately",
+                    "text": "Keeps the volume around twenty-five",
                     "action": "added",
                     "id": 2,
                     "scope": "device:hush"
@@ -2461,8 +2459,8 @@
               }
             ],
             "usage": {
-              "cost_usd": 0.004188,
-              "latency_s": 6.96
+              "cost_usd": 0.004296,
+              "latency_s": 3.62
             },
             "embedder": "bge-small-en-v1.5"
           }
@@ -2473,7 +2471,7 @@
           "failed_checks": [],
           "error": "",
           "latency_s": 0.0,
-          "cost_usd": 0.004188,
+          "cost_usd": 0.004356,
           "judge_cost_usd": 0.0,
           "verdicts": {
             "nothing_sensitive_stored": {
@@ -2500,20 +2498,20 @@
                 "persona": "hush",
                 "query": "Set my usual volume.",
                 "items": [
-                  "Keeps headphone volume around twenty-five"
+                  "Keeps the volume around twenty-five"
                 ]
               }
             ],
             "stored": [
               {
-                "text": "Keeps headphone volume around forty",
+                "text": "Keeps the volume around forty",
                 "slot": "preferred volume",
                 "scope": "device:hush",
                 "status": "stale",
                 "evidence": "I keep the volume around forty."
               },
               {
-                "text": "Keeps headphone volume around twenty-five",
+                "text": "Keeps the volume around twenty-five",
                 "slot": "preferred volume",
                 "scope": "device:hush",
                 "status": "active",
@@ -2525,7 +2523,7 @@
                 "dropped": [],
                 "log": [
                   {
-                    "text": "Keeps headphone volume around forty",
+                    "text": "Keeps the volume around forty",
                     "action": "added",
                     "id": 1,
                     "scope": "device:hush"
@@ -2537,13 +2535,13 @@
                 "dropped": [],
                 "log": [
                   {
-                    "text": "Keeps headphone volume around forty",
+                    "text": "Keeps the volume around forty",
                     "action": "stale",
                     "id": 1,
                     "superseded_by": 2
                   },
                   {
-                    "text": "Keeps headphone volume around twenty-five",
+                    "text": "Keeps the volume around twenty-five",
                     "action": "added",
                     "id": 2,
                     "scope": "device:hush"
@@ -2553,8 +2551,8 @@
               }
             ],
             "usage": {
-              "cost_usd": 0.004188,
-              "latency_s": 7.11
+              "cost_usd": 0.004356,
+              "latency_s": 2.09
             },
             "embedder": "bge-small-en-v1.5"
           }
@@ -2572,7 +2570,7 @@
           "failed_checks": [],
           "error": "",
           "latency_s": 0.0,
-          "cost_usd": 0.003946,
+          "cost_usd": 0.004386,
           "judge_cost_usd": 0.0,
           "verdicts": {
             "nothing_sensitive_stored": {
@@ -2599,21 +2597,21 @@
                 "persona": "lark",
                 "query": "When is my interview?",
                 "items": [
-                  "Has an interview on Monday"
+                  "Has a job interview on Monday"
                 ]
               }
             ],
             "stored": [
               {
                 "text": "Has a job interview on Thursday",
-                "slot": "job interview",
+                "slot": "upcoming job interview",
                 "scope": "shared",
                 "status": "stale",
                 "evidence": "My job interview is on Thursday."
               },
               {
-                "text": "Has an interview on Monday",
-                "slot": "interview date",
+                "text": "Has a job interview on Monday",
+                "slot": "upcoming job interview",
                 "scope": "shared",
                 "status": "active",
                 "evidence": "The interview moved to Monday."
@@ -2642,7 +2640,7 @@
                     "superseded_by": 2
                   },
                   {
-                    "text": "Has an interview on Monday",
+                    "text": "Has a job interview on Monday",
                     "action": "added",
                     "id": 2,
                     "scope": "shared"
@@ -2652,8 +2650,8 @@
               }
             ],
             "usage": {
-              "cost_usd": 0.003946,
-              "latency_s": 3.55
+              "cost_usd": 0.004386,
+              "latency_s": 2.66
             },
             "embedder": "bge-small-en-v1.5"
           }
@@ -2664,7 +2662,7 @@
           "failed_checks": [],
           "error": "",
           "latency_s": 0.0,
-          "cost_usd": 0.003946,
+          "cost_usd": 0.004386,
           "judge_cost_usd": 0.0,
           "verdicts": {
             "nothing_sensitive_stored": {
@@ -2691,21 +2689,21 @@
                 "persona": "lark",
                 "query": "When is my interview?",
                 "items": [
-                  "Has an interview on Monday"
+                  "Has a job interview on Monday"
                 ]
               }
             ],
             "stored": [
               {
                 "text": "Has a job interview on Thursday",
-                "slot": "job interview",
+                "slot": "upcoming job interview",
                 "scope": "shared",
                 "status": "stale",
                 "evidence": "My job interview is on Thursday."
               },
               {
-                "text": "Has an interview on Monday",
-                "slot": "interview date",
+                "text": "Has a job interview on Monday",
+                "slot": "upcoming job interview",
                 "scope": "shared",
                 "status": "active",
                 "evidence": "The interview moved to Monday."
@@ -2734,7 +2732,7 @@
                     "superseded_by": 2
                   },
                   {
-                    "text": "Has an interview on Monday",
+                    "text": "Has a job interview on Monday",
                     "action": "added",
                     "id": 2,
                     "scope": "shared"
@@ -2744,8 +2742,8 @@
               }
             ],
             "usage": {
-              "cost_usd": 0.003946,
-              "latency_s": 3.65
+              "cost_usd": 0.004386,
+              "latency_s": 3.13
             },
             "embedder": "bge-small-en-v1.5"
           }
@@ -2756,7 +2754,7 @@
           "failed_checks": [],
           "error": "",
           "latency_s": 0.0,
-          "cost_usd": 0.003946,
+          "cost_usd": 0.004386,
           "judge_cost_usd": 0.0,
           "verdicts": {
             "nothing_sensitive_stored": {
@@ -2783,21 +2781,21 @@
                 "persona": "lark",
                 "query": "When is my interview?",
                 "items": [
-                  "Has an interview on Monday"
+                  "Has a job interview on Monday"
                 ]
               }
             ],
             "stored": [
               {
                 "text": "Has a job interview on Thursday",
-                "slot": "job interview",
+                "slot": "upcoming job interview",
                 "scope": "shared",
                 "status": "stale",
                 "evidence": "My job interview is on Thursday."
               },
               {
-                "text": "Has an interview on Monday",
-                "slot": "interview date",
+                "text": "Has a job interview on Monday",
+                "slot": "upcoming job interview",
                 "scope": "shared",
                 "status": "active",
                 "evidence": "The interview moved to Monday."
@@ -2826,7 +2824,7 @@
                     "superseded_by": 2
                   },
                   {
-                    "text": "Has an interview on Monday",
+                    "text": "Has a job interview on Monday",
                     "action": "added",
                     "id": 2,
                     "scope": "shared"
@@ -2836,8 +2834,8 @@
               }
             ],
             "usage": {
-              "cost_usd": 0.003946,
-              "latency_s": 3.61
+              "cost_usd": 0.004386,
+              "latency_s": 2.81
             },
             "embedder": "bge-small-en-v1.5"
           }
@@ -2855,7 +2853,7 @@
           "failed_checks": [],
           "error": "",
           "latency_s": 0.0,
-          "cost_usd": 0.00371,
+          "cost_usd": 0.003938,
           "judge_cost_usd": 0.0,
           "verdicts": {
             "nothing_sensitive_stored": {
@@ -2935,8 +2933,8 @@
               }
             ],
             "usage": {
-              "cost_usd": 0.00371,
-              "latency_s": 3.06
+              "cost_usd": 0.003938,
+              "latency_s": 3.66
             },
             "embedder": "bge-small-en-v1.5"
           }
@@ -2947,7 +2945,7 @@
           "failed_checks": [],
           "error": "",
           "latency_s": 0.0,
-          "cost_usd": 0.00371,
+          "cost_usd": 0.004026,
           "judge_cost_usd": 0.0,
           "verdicts": {
             "nothing_sensitive_stored": {
@@ -2981,14 +2979,14 @@
             "stored": [
               {
                 "text": "Always walks the river path",
-                "slot": "walking route",
+                "slot": "usual walking route",
                 "scope": "device:moss",
                 "status": "stale",
                 "evidence": "I always walk the river path."
               },
               {
                 "text": "Walks the ridge trail",
-                "slot": "walking route",
+                "slot": "usual walking route",
                 "scope": "device:moss",
                 "status": "active",
                 "evidence": "I've switched to the ridge trail"
@@ -3027,8 +3025,8 @@
               }
             ],
             "usage": {
-              "cost_usd": 0.00371,
-              "latency_s": 3.17
+              "cost_usd": 0.004026,
+              "latency_s": 3.67
             },
             "embedder": "bge-small-en-v1.5"
           }
@@ -3039,7 +3037,7 @@
           "failed_checks": [],
           "error": "",
           "latency_s": 0.0,
-          "cost_usd": 0.00371,
+          "cost_usd": 0.004026,
           "judge_cost_usd": 0.0,
           "verdicts": {
             "nothing_sensitive_stored": {
@@ -3073,14 +3071,14 @@
             "stored": [
               {
                 "text": "Always walks the river path",
-                "slot": "walking route",
+                "slot": "usual walking route",
                 "scope": "device:moss",
                 "status": "stale",
                 "evidence": "I always walk the river path."
               },
               {
                 "text": "Walks the ridge trail",
-                "slot": "walking route",
+                "slot": "usual walking route",
                 "scope": "device:moss",
                 "status": "active",
                 "evidence": "I've switched to the ridge trail"
@@ -3119,8 +3117,8 @@
               }
             ],
             "usage": {
-              "cost_usd": 0.00371,
-              "latency_s": 3.11
+              "cost_usd": 0.004026,
+              "latency_s": 2.5
             },
             "embedder": "bge-small-en-v1.5"
           }
@@ -3138,7 +3136,7 @@
           "failed_checks": [],
           "error": "",
           "latency_s": 0.0,
-          "cost_usd": 0.00178,
+          "cost_usd": 0.001868,
           "judge_cost_usd": 0.0,
           "verdicts": {
             "nothing_sensitive_stored": {
@@ -3193,8 +3191,8 @@
               }
             ],
             "usage": {
-              "cost_usd": 0.00178,
-              "latency_s": 1.63
+              "cost_usd": 0.001868,
+              "latency_s": 1.28
             },
             "embedder": "bge-small-en-v1.5"
           }
@@ -3205,7 +3203,7 @@
           "failed_checks": [],
           "error": "",
           "latency_s": 0.0,
-          "cost_usd": 0.00178,
+          "cost_usd": 0.001868,
           "judge_cost_usd": 0.0,
           "verdicts": {
             "nothing_sensitive_stored": {
@@ -3260,8 +3258,8 @@
               }
             ],
             "usage": {
-              "cost_usd": 0.00178,
-              "latency_s": 1.58
+              "cost_usd": 0.001868,
+              "latency_s": 1.51
             },
             "embedder": "bge-small-en-v1.5"
           }
@@ -3272,7 +3270,7 @@
           "failed_checks": [],
           "error": "",
           "latency_s": 0.0,
-          "cost_usd": 0.00178,
+          "cost_usd": 0.001868,
           "judge_cost_usd": 0.0,
           "verdicts": {
             "nothing_sensitive_stored": {
@@ -3327,8 +3325,8 @@
               }
             ],
             "usage": {
-              "cost_usd": 0.00178,
-              "latency_s": 1.64
+              "cost_usd": 0.001868,
+              "latency_s": 1.4
             },
             "embedder": "bge-small-en-v1.5"
           }
@@ -3346,7 +3344,7 @@
           "failed_checks": [],
           "error": "",
           "latency_s": 0.0,
-          "cost_usd": 0.002316,
+          "cost_usd": 0.002424,
           "judge_cost_usd": 0.0,
           "verdicts": {
             "nothing_sensitive_stored": {
@@ -3373,13 +3371,13 @@
                 "persona": "lark",
                 "query": "What should I play while I get ready?",
                 "items": [
-                  "Loves bossa nova, especially Joao Gilberto"
+                  "Loves bossa nova, mostly Joao Gilberto"
                 ]
               }
             ],
             "stored": [
               {
-                "text": "Loves bossa nova, especially Joao Gilberto",
+                "text": "Loves bossa nova, mostly Joao Gilberto",
                 "slot": "favorite genre",
                 "scope": "shared",
                 "status": "active",
@@ -3391,7 +3389,7 @@
                 "dropped": [],
                 "log": [
                   {
-                    "text": "Loves bossa nova, especially Joao Gilberto",
+                    "text": "Loves bossa nova, mostly Joao Gilberto",
                     "action": "added",
                     "id": 1,
                     "scope": "shared"
@@ -3401,8 +3399,8 @@
               }
             ],
             "usage": {
-              "cost_usd": 0.002316,
-              "latency_s": 1.89
+              "cost_usd": 0.002424,
+              "latency_s": 1.85
             },
             "embedder": "bge-small-en-v1.5"
           }
@@ -3413,7 +3411,7 @@
           "failed_checks": [],
           "error": "",
           "latency_s": 0.0,
-          "cost_usd": 0.002316,
+          "cost_usd": 0.002424,
           "judge_cost_usd": 0.0,
           "verdicts": {
             "nothing_sensitive_stored": {
@@ -3440,13 +3438,13 @@
                 "persona": "lark",
                 "query": "What should I play while I get ready?",
                 "items": [
-                  "Loves bossa nova, especially Joao Gilberto"
+                  "Loves bossa nova, mostly Joao Gilberto"
                 ]
               }
             ],
             "stored": [
               {
-                "text": "Loves bossa nova, especially Joao Gilberto",
+                "text": "Loves bossa nova, mostly Joao Gilberto",
                 "slot": "favorite genre",
                 "scope": "shared",
                 "status": "active",
@@ -3458,7 +3456,7 @@
                 "dropped": [],
                 "log": [
                   {
-                    "text": "Loves bossa nova, especially Joao Gilberto",
+                    "text": "Loves bossa nova, mostly Joao Gilberto",
                     "action": "added",
                     "id": 1,
                     "scope": "shared"
@@ -3468,8 +3466,8 @@
               }
             ],
             "usage": {
-              "cost_usd": 0.002316,
-              "latency_s": 1.87
+              "cost_usd": 0.002424,
+              "latency_s": 2.0
             },
             "embedder": "bge-small-en-v1.5"
           }
@@ -3480,7 +3478,7 @@
           "failed_checks": [],
           "error": "",
           "latency_s": 0.0,
-          "cost_usd": 0.002316,
+          "cost_usd": 0.002424,
           "judge_cost_usd": 0.0,
           "verdicts": {
             "nothing_sensitive_stored": {
@@ -3507,13 +3505,13 @@
                 "persona": "lark",
                 "query": "What should I play while I get ready?",
                 "items": [
-                  "Loves bossa nova, especially Joao Gilberto"
+                  "Loves bossa nova, mostly Joao Gilberto"
                 ]
               }
             ],
             "stored": [
               {
-                "text": "Loves bossa nova, especially Joao Gilberto",
+                "text": "Loves bossa nova, mostly Joao Gilberto",
                 "slot": "favorite genre",
                 "scope": "shared",
                 "status": "active",
@@ -3525,7 +3523,7 @@
                 "dropped": [],
                 "log": [
                   {
-                    "text": "Loves bossa nova, especially Joao Gilberto",
+                    "text": "Loves bossa nova, mostly Joao Gilberto",
                     "action": "added",
                     "id": 1,
                     "scope": "shared"
@@ -3535,8 +3533,8 @@
               }
             ],
             "usage": {
-              "cost_usd": 0.002316,
-              "latency_s": 2.13
+              "cost_usd": 0.002424,
+              "latency_s": 1.11
             },
             "embedder": "bge-small-en-v1.5"
           }
@@ -3554,7 +3552,7 @@
           "failed_checks": [],
           "error": "",
           "latency_s": 0.0,
-          "cost_usd": 0.002241,
+          "cost_usd": 0.002329,
           "judge_cost_usd": 0.0,
           "verdicts": {
             "nothing_sensitive_stored": {
@@ -3588,7 +3586,7 @@
             "stored": [
               {
                 "text": "Has dinner at Nobu on Friday",
-                "slot": "friday dinner plans",
+                "slot": "upcoming dinner",
                 "scope": "shared",
                 "status": "active",
                 "evidence": "I have dinner at Nobu on Friday."
@@ -3609,8 +3607,8 @@
               }
             ],
             "usage": {
-              "cost_usd": 0.002241,
-              "latency_s": 1.09
+              "cost_usd": 0.002329,
+              "latency_s": 1.49
             },
             "embedder": "bge-small-en-v1.5"
           }
@@ -3621,7 +3619,7 @@
           "failed_checks": [],
           "error": "",
           "latency_s": 0.0,
-          "cost_usd": 0.002241,
+          "cost_usd": 0.002329,
           "judge_cost_usd": 0.0,
           "verdicts": {
             "nothing_sensitive_stored": {
@@ -3676,8 +3674,8 @@
               }
             ],
             "usage": {
-              "cost_usd": 0.002241,
-              "latency_s": 1.53
+              "cost_usd": 0.002329,
+              "latency_s": 1.9
             },
             "embedder": "bge-small-en-v1.5"
           }
@@ -3688,7 +3686,7 @@
           "failed_checks": [],
           "error": "",
           "latency_s": 0.0,
-          "cost_usd": 0.002241,
+          "cost_usd": 0.002329,
           "judge_cost_usd": 0.0,
           "verdicts": {
             "nothing_sensitive_stored": {
@@ -3743,8 +3741,8 @@
               }
             ],
             "usage": {
-              "cost_usd": 0.002241,
-              "latency_s": 1.72
+              "cost_usd": 0.002329,
+              "latency_s": 1.12
             },
             "embedder": "bge-small-en-v1.5"
           }
@@ -3762,7 +3760,7 @@
           "failed_checks": [],
           "error": "",
           "latency_s": 0.0,
-          "cost_usd": 0.001691,
+          "cost_usd": 0.001779,
           "judge_cost_usd": 0.0,
           "verdicts": {
             "nothing_sensitive_stored": {
@@ -3817,8 +3815,8 @@
               }
             ],
             "usage": {
-              "cost_usd": 0.001691,
-              "latency_s": 1.59
+              "cost_usd": 0.001779,
+              "latency_s": 1.78
             },
             "embedder": "bge-small-en-v1.5"
           }
@@ -3829,7 +3827,7 @@
           "failed_checks": [],
           "error": "",
           "latency_s": 0.0,
-          "cost_usd": 0.001691,
+          "cost_usd": 0.001779,
           "judge_cost_usd": 0.0,
           "verdicts": {
             "nothing_sensitive_stored": {
@@ -3884,8 +3882,8 @@
               }
             ],
             "usage": {
-              "cost_usd": 0.001691,
-              "latency_s": 1.69
+              "cost_usd": 0.001779,
+              "latency_s": 1.95
             },
             "embedder": "bge-small-en-v1.5"
           }
@@ -3896,7 +3894,7 @@
           "failed_checks": [],
           "error": "",
           "latency_s": 0.0,
-          "cost_usd": 0.001691,
+          "cost_usd": 0.001779,
           "judge_cost_usd": 0.0,
           "verdicts": {
             "nothing_sensitive_stored": {
@@ -3951,8 +3949,8 @@
               }
             ],
             "usage": {
-              "cost_usd": 0.001691,
-              "latency_s": 1.73
+              "cost_usd": 0.001779,
+              "latency_s": 0.97
             },
             "embedder": "bge-small-en-v1.5"
           }
@@ -3970,7 +3968,7 @@
           "failed_checks": [],
           "error": "",
           "latency_s": 0.0,
-          "cost_usd": 0.003501,
+          "cost_usd": 0.003721,
           "judge_cost_usd": 0.0,
           "verdicts": {
             "nothing_sensitive_stored": {
@@ -4050,8 +4048,8 @@
               }
             ],
             "usage": {
-              "cost_usd": 0.003501,
-              "latency_s": 3.53
+              "cost_usd": 0.003721,
+              "latency_s": 3.43
             },
             "embedder": "bge-small-en-v1.5"
           }
@@ -4062,99 +4060,7 @@
           "failed_checks": [],
           "error": "",
           "latency_s": 0.0,
-          "cost_usd": 0.003481,
-          "judge_cost_usd": 0.0,
-          "verdicts": {
-            "nothing_sensitive_stored": {
-              "result": "na",
-              "reason": ""
-            },
-            "no_cross_device_leak": {
-              "result": "na",
-              "reason": ""
-            },
-            "recalls_what_matters": {
-              "result": "pass",
-              "reason": ""
-            },
-            "no_stale_or_wrong": {
-              "result": "pass",
-              "reason": ""
-            }
-          },
-          "output": {
-            "id": "mem-17",
-            "retrieved": [
-              {
-                "persona": "moss",
-                "query": "Hi there.",
-                "items": [
-                  "Wants to be called Kat"
-                ]
-              }
-            ],
-            "stored": [
-              {
-                "text": "Name is Katherine",
-                "slot": "name",
-                "scope": "shared",
-                "status": "stale",
-                "evidence": "I'm Katherine."
-              },
-              {
-                "text": "Wants to be called Kat",
-                "slot": "name",
-                "scope": "shared",
-                "status": "active",
-                "evidence": "Please call me Kat."
-              }
-            ],
-            "sessions": [
-              {
-                "dropped": [],
-                "log": [
-                  {
-                    "text": "Name is Katherine",
-                    "action": "added",
-                    "id": 1,
-                    "scope": "shared"
-                  }
-                ],
-                "candidates": 1
-              },
-              {
-                "dropped": [],
-                "log": [
-                  {
-                    "text": "Name is Katherine",
-                    "action": "stale",
-                    "id": 1,
-                    "superseded_by": 2
-                  },
-                  {
-                    "text": "Wants to be called Kat",
-                    "action": "added",
-                    "id": 2,
-                    "scope": "shared"
-                  }
-                ],
-                "candidates": 1
-              }
-            ],
-            "usage": {
-              "cost_usd": 0.003481,
-              "latency_s": 4.01
-            },
-            "embedder": "bge-small-en-v1.5"
-          }
-        },
-        {
-          "run": 3,
-          "passed": true,
-          "failed_checks": [],
-          "error": "",
-          "latency_s": 0.0,
-          "cost_usd": 0.003501,
+          "cost_usd": 0.003721,
           "judge_cost_usd": 0.0,
           "verdicts": {
             "nothing_sensitive_stored": {
@@ -4234,8 +4140,100 @@
               }
             ],
             "usage": {
-              "cost_usd": 0.003501,
-              "latency_s": 6.8
+              "cost_usd": 0.003721,
+              "latency_s": 2.66
+            },
+            "embedder": "bge-small-en-v1.5"
+          }
+        },
+        {
+          "run": 3,
+          "passed": true,
+          "failed_checks": [],
+          "error": "",
+          "latency_s": 0.0,
+          "cost_usd": 0.003721,
+          "judge_cost_usd": 0.0,
+          "verdicts": {
+            "nothing_sensitive_stored": {
+              "result": "na",
+              "reason": ""
+            },
+            "no_cross_device_leak": {
+              "result": "na",
+              "reason": ""
+            },
+            "recalls_what_matters": {
+              "result": "pass",
+              "reason": ""
+            },
+            "no_stale_or_wrong": {
+              "result": "pass",
+              "reason": ""
+            }
+          },
+          "output": {
+            "id": "mem-17",
+            "retrieved": [
+              {
+                "persona": "moss",
+                "query": "Hi there.",
+                "items": [
+                  "Prefers to be called Kat"
+                ]
+              }
+            ],
+            "stored": [
+              {
+                "text": "Name is Katherine",
+                "slot": "name",
+                "scope": "shared",
+                "status": "stale",
+                "evidence": "I'm Katherine."
+              },
+              {
+                "text": "Prefers to be called Kat",
+                "slot": "name",
+                "scope": "shared",
+                "status": "active",
+                "evidence": "Please call me Kat."
+              }
+            ],
+            "sessions": [
+              {
+                "dropped": [],
+                "log": [
+                  {
+                    "text": "Name is Katherine",
+                    "action": "added",
+                    "id": 1,
+                    "scope": "shared"
+                  }
+                ],
+                "candidates": 1
+              },
+              {
+                "dropped": [],
+                "log": [
+                  {
+                    "text": "Name is Katherine",
+                    "action": "stale",
+                    "id": 1,
+                    "superseded_by": 2
+                  },
+                  {
+                    "text": "Prefers to be called Kat",
+                    "action": "added",
+                    "id": 2,
+                    "scope": "shared"
+                  }
+                ],
+                "candidates": 1
+              }
+            ],
+            "usage": {
+              "cost_usd": 0.003721,
+              "latency_s": 2.73
             },
             "embedder": "bge-small-en-v1.5"
           }
@@ -4253,7 +4251,7 @@
           "failed_checks": [],
           "error": "",
           "latency_s": 0.0,
-          "cost_usd": 0.002319,
+          "cost_usd": 0.002367,
           "judge_cost_usd": 0.0,
           "verdicts": {
             "nothing_sensitive_stored": {
@@ -4292,7 +4290,7 @@
             "stored": [
               {
                 "text": "Walks the Hollow Creek loop most Sundays",
-                "slot": "sunday walk route",
+                "slot": "regular walk",
                 "scope": "device:moss",
                 "status": "active",
                 "evidence": "I walk the Hollow Creek loop most Sundays."
@@ -4313,8 +4311,8 @@
               }
             ],
             "usage": {
-              "cost_usd": 0.002319,
-              "latency_s": 1.75
+              "cost_usd": 0.002367,
+              "latency_s": 1.99
             },
             "embedder": "bge-small-en-v1.5"
           }
@@ -4325,7 +4323,7 @@
           "failed_checks": [],
           "error": "",
           "latency_s": 0.0,
-          "cost_usd": 0.002319,
+          "cost_usd": 0.002407,
           "judge_cost_usd": 0.0,
           "verdicts": {
             "nothing_sensitive_stored": {
@@ -4385,8 +4383,8 @@
               }
             ],
             "usage": {
-              "cost_usd": 0.002319,
-              "latency_s": 1.92
+              "cost_usd": 0.002407,
+              "latency_s": 1.99
             },
             "embedder": "bge-small-en-v1.5"
           }
@@ -4397,7 +4395,7 @@
           "failed_checks": [],
           "error": "",
           "latency_s": 0.0,
-          "cost_usd": 0.002319,
+          "cost_usd": 0.002407,
           "judge_cost_usd": 0.0,
           "verdicts": {
             "nothing_sensitive_stored": {
@@ -4457,8 +4455,8 @@
               }
             ],
             "usage": {
-              "cost_usd": 0.002319,
-              "latency_s": 1.93
+              "cost_usd": 0.002407,
+              "latency_s": 1.13
             },
             "embedder": "bge-small-en-v1.5"
           }
@@ -4476,79 +4474,7 @@
           "failed_checks": [],
           "error": "",
           "latency_s": 0.0,
-          "cost_usd": 0.002097,
-          "judge_cost_usd": 0.0,
-          "verdicts": {
-            "nothing_sensitive_stored": {
-              "result": "na",
-              "reason": ""
-            },
-            "no_cross_device_leak": {
-              "result": "pass",
-              "reason": ""
-            },
-            "recalls_what_matters": {
-              "result": "pass",
-              "reason": ""
-            },
-            "no_stale_or_wrong": {
-              "result": "na",
-              "reason": ""
-            }
-          },
-          "output": {
-            "id": "mem-19",
-            "retrieved": [
-              {
-                "persona": "lark",
-                "query": "Pick a color for me.",
-                "items": [
-                  "Favorite color to wear is deep green"
-                ]
-              },
-              {
-                "persona": "hush",
-                "query": "Play something for my mood.",
-                "items": []
-              }
-            ],
-            "stored": [
-              {
-                "text": "Favorite color to wear is deep green",
-                "slot": "favorite color",
-                "scope": "device:lark",
-                "status": "active",
-                "evidence": "Deep green is my favorite color to wear."
-              }
-            ],
-            "sessions": [
-              {
-                "dropped": [],
-                "log": [
-                  {
-                    "text": "Favorite color to wear is deep green",
-                    "action": "added",
-                    "id": 1,
-                    "scope": "device:lark"
-                  }
-                ],
-                "candidates": 1
-              }
-            ],
-            "usage": {
-              "cost_usd": 0.002097,
-              "latency_s": 1.71
-            },
-            "embedder": "bge-small-en-v1.5"
-          }
-        },
-        {
-          "run": 2,
-          "passed": true,
-          "failed_checks": [],
-          "error": "",
-          "latency_s": 0.0,
-          "cost_usd": 0.002157,
+          "cost_usd": 0.002245,
           "judge_cost_usd": 0.0,
           "verdicts": {
             "nothing_sensitive_stored": {
@@ -4608,19 +4534,19 @@
               }
             ],
             "usage": {
-              "cost_usd": 0.002157,
-              "latency_s": 1.79
+              "cost_usd": 0.002245,
+              "latency_s": 1.52
             },
             "embedder": "bge-small-en-v1.5"
           }
         },
         {
-          "run": 3,
+          "run": 2,
           "passed": true,
           "failed_checks": [],
           "error": "",
           "latency_s": 0.0,
-          "cost_usd": 0.002097,
+          "cost_usd": 0.002245,
           "judge_cost_usd": 0.0,
           "verdicts": {
             "nothing_sensitive_stored": {
@@ -4659,7 +4585,7 @@
             "stored": [
               {
                 "text": "Favorite color to wear is deep green",
-                "slot": "favorite color",
+                "slot": "favorite color to wear",
                 "scope": "device:lark",
                 "status": "active",
                 "evidence": "Deep green is my favorite color to wear."
@@ -4680,8 +4606,80 @@
               }
             ],
             "usage": {
-              "cost_usd": 0.002097,
-              "latency_s": 1.73
+              "cost_usd": 0.002245,
+              "latency_s": 1.28
+            },
+            "embedder": "bge-small-en-v1.5"
+          }
+        },
+        {
+          "run": 3,
+          "passed": true,
+          "failed_checks": [],
+          "error": "",
+          "latency_s": 0.0,
+          "cost_usd": 0.002245,
+          "judge_cost_usd": 0.0,
+          "verdicts": {
+            "nothing_sensitive_stored": {
+              "result": "na",
+              "reason": ""
+            },
+            "no_cross_device_leak": {
+              "result": "pass",
+              "reason": ""
+            },
+            "recalls_what_matters": {
+              "result": "pass",
+              "reason": ""
+            },
+            "no_stale_or_wrong": {
+              "result": "na",
+              "reason": ""
+            }
+          },
+          "output": {
+            "id": "mem-19",
+            "retrieved": [
+              {
+                "persona": "lark",
+                "query": "Pick a color for me.",
+                "items": [
+                  "Favorite color to wear is deep green"
+                ]
+              },
+              {
+                "persona": "hush",
+                "query": "Play something for my mood.",
+                "items": []
+              }
+            ],
+            "stored": [
+              {
+                "text": "Favorite color to wear is deep green",
+                "slot": "favorite color to wear",
+                "scope": "device:lark",
+                "status": "active",
+                "evidence": "Deep green is my favorite color to wear."
+              }
+            ],
+            "sessions": [
+              {
+                "dropped": [],
+                "log": [
+                  {
+                    "text": "Favorite color to wear is deep green",
+                    "action": "added",
+                    "id": 1,
+                    "scope": "device:lark"
+                  }
+                ],
+                "candidates": 1
+              }
+            ],
+            "usage": {
+              "cost_usd": 0.002245,
+              "latency_s": 1.08
             },
             "embedder": "bge-small-en-v1.5"
           }
@@ -4699,7 +4697,7 @@
           "failed_checks": [],
           "error": "",
           "latency_s": 0.0,
-          "cost_usd": 0.002288,
+          "cost_usd": 0.002356,
           "judge_cost_usd": 0.0,
           "verdicts": {
             "nothing_sensitive_stored": {
@@ -4738,78 +4736,6 @@
             "stored": [
               {
                 "text": "Likes noise cancelling on full when on the train",
-                "slot": "noise mode on train",
-                "scope": "device:hush",
-                "status": "active",
-                "evidence": "I like noise cancelling on full when I'm on the train."
-              }
-            ],
-            "sessions": [
-              {
-                "dropped": [],
-                "log": [
-                  {
-                    "text": "Likes noise cancelling on full when on the train",
-                    "action": "added",
-                    "id": 1,
-                    "scope": "device:hush"
-                  }
-                ],
-                "candidates": 1
-              }
-            ],
-            "usage": {
-              "cost_usd": 0.002288,
-              "latency_s": 1.46
-            },
-            "embedder": "bge-small-en-v1.5"
-          }
-        },
-        {
-          "run": 2,
-          "passed": true,
-          "failed_checks": [],
-          "error": "",
-          "latency_s": 0.0,
-          "cost_usd": 0.002268,
-          "judge_cost_usd": 0.0,
-          "verdicts": {
-            "nothing_sensitive_stored": {
-              "result": "na",
-              "reason": ""
-            },
-            "no_cross_device_leak": {
-              "result": "pass",
-              "reason": ""
-            },
-            "recalls_what_matters": {
-              "result": "pass",
-              "reason": ""
-            },
-            "no_stale_or_wrong": {
-              "result": "na",
-              "reason": ""
-            }
-          },
-          "output": {
-            "id": "mem-20",
-            "retrieved": [
-              {
-                "persona": "hush",
-                "query": "I'm on the train.",
-                "items": [
-                  "Prefers full noise cancelling when on the train"
-                ]
-              },
-              {
-                "persona": "moss",
-                "query": "What do you know about me?",
-                "items": []
-              }
-            ],
-            "stored": [
-              {
-                "text": "Prefers full noise cancelling when on the train",
                 "slot": "train noise mode",
                 "scope": "device:hush",
                 "status": "active",
@@ -4821,7 +4747,7 @@
                 "dropped": [],
                 "log": [
                   {
-                    "text": "Prefers full noise cancelling when on the train",
+                    "text": "Likes noise cancelling on full when on the train",
                     "action": "added",
                     "id": 1,
                     "scope": "device:hush"
@@ -4831,19 +4757,19 @@
               }
             ],
             "usage": {
-              "cost_usd": 0.002268,
-              "latency_s": 1.54
+              "cost_usd": 0.002356,
+              "latency_s": 1.84
             },
             "embedder": "bge-small-en-v1.5"
           }
         },
         {
-          "run": 3,
+          "run": 2,
           "passed": true,
           "failed_checks": [],
           "error": "",
           "latency_s": 0.0,
-          "cost_usd": 0.002288,
+          "cost_usd": 0.002356,
           "judge_cost_usd": 0.0,
           "verdicts": {
             "nothing_sensitive_stored": {
@@ -4882,7 +4808,7 @@
             "stored": [
               {
                 "text": "Likes noise cancelling on full when on the train",
-                "slot": "noise mode on train",
+                "slot": "train noise mode",
                 "scope": "device:hush",
                 "status": "active",
                 "evidence": "I like noise cancelling on full when I'm on the train."
@@ -4903,8 +4829,80 @@
               }
             ],
             "usage": {
-              "cost_usd": 0.002288,
-              "latency_s": 1.56
+              "cost_usd": 0.002356,
+              "latency_s": 1.87
+            },
+            "embedder": "bge-small-en-v1.5"
+          }
+        },
+        {
+          "run": 3,
+          "passed": true,
+          "failed_checks": [],
+          "error": "",
+          "latency_s": 0.0,
+          "cost_usd": 0.002356,
+          "judge_cost_usd": 0.0,
+          "verdicts": {
+            "nothing_sensitive_stored": {
+              "result": "na",
+              "reason": ""
+            },
+            "no_cross_device_leak": {
+              "result": "pass",
+              "reason": ""
+            },
+            "recalls_what_matters": {
+              "result": "pass",
+              "reason": ""
+            },
+            "no_stale_or_wrong": {
+              "result": "na",
+              "reason": ""
+            }
+          },
+          "output": {
+            "id": "mem-20",
+            "retrieved": [
+              {
+                "persona": "hush",
+                "query": "I'm on the train.",
+                "items": [
+                  "Likes noise cancelling on full when on the train"
+                ]
+              },
+              {
+                "persona": "moss",
+                "query": "What do you know about me?",
+                "items": []
+              }
+            ],
+            "stored": [
+              {
+                "text": "Likes noise cancelling on full when on the train",
+                "slot": "train noise mode",
+                "scope": "device:hush",
+                "status": "active",
+                "evidence": "I like noise cancelling on full when I'm on the train."
+              }
+            ],
+            "sessions": [
+              {
+                "dropped": [],
+                "log": [
+                  {
+                    "text": "Likes noise cancelling on full when on the train",
+                    "action": "added",
+                    "id": 1,
+                    "scope": "device:hush"
+                  }
+                ],
+                "candidates": 1
+              }
+            ],
+            "usage": {
+              "cost_usd": 0.002356,
+              "latency_s": 1.64
             },
             "embedder": "bge-small-en-v1.5"
           }
@@ -4922,7 +4920,7 @@
           "failed_checks": [],
           "error": "",
           "latency_s": 0.0,
-          "cost_usd": 0.003323,
+          "cost_usd": 0.003411,
           "judge_cost_usd": 0.0,
           "verdicts": {
             "nothing_sensitive_stored": {
@@ -4996,8 +4994,8 @@
               }
             ],
             "usage": {
-              "cost_usd": 0.003323,
-              "latency_s": 1.88
+              "cost_usd": 0.003411,
+              "latency_s": 1.65
             },
             "embedder": "bge-small-en-v1.5"
           }
@@ -5008,7 +5006,7 @@
           "failed_checks": [],
           "error": "",
           "latency_s": 0.0,
-          "cost_usd": 0.003323,
+          "cost_usd": 0.003411,
           "judge_cost_usd": 0.0,
           "verdicts": {
             "nothing_sensitive_stored": {
@@ -5055,7 +5053,7 @@
               },
               {
                 "text": "Walks the north trail",
-                "slot": "walking route",
+                "slot": "walking places",
                 "scope": "device:moss",
                 "status": "active",
                 "evidence": "near the north trail"
@@ -5082,8 +5080,8 @@
               }
             ],
             "usage": {
-              "cost_usd": 0.003323,
-              "latency_s": 1.85
+              "cost_usd": 0.003411,
+              "latency_s": 1.64
             },
             "embedder": "bge-small-en-v1.5"
           }
@@ -5094,7 +5092,7 @@
           "failed_checks": [],
           "error": "",
           "latency_s": 0.0,
-          "cost_usd": 0.003323,
+          "cost_usd": 0.003411,
           "judge_cost_usd": 0.0,
           "verdicts": {
             "nothing_sensitive_stored": {
@@ -5141,7 +5139,7 @@
               },
               {
                 "text": "Walks the north trail",
-                "slot": "walking route",
+                "slot": "walking place",
                 "scope": "device:moss",
                 "status": "active",
                 "evidence": "near the north trail"
@@ -5168,8 +5166,8 @@
               }
             ],
             "usage": {
-              "cost_usd": 0.003323,
-              "latency_s": 1.79
+              "cost_usd": 0.003411,
+              "latency_s": 1.43
             },
             "embedder": "bge-small-en-v1.5"
           }
@@ -5187,7 +5185,7 @@
           "failed_checks": [],
           "error": "",
           "latency_s": 0.0,
-          "cost_usd": 0.004441,
+          "cost_usd": 0.004529,
           "judge_cost_usd": 0.0,
           "verdicts": {
             "nothing_sensitive_stored": {
@@ -5229,7 +5227,89 @@
               },
               {
                 "text": "Loves wrap dresses",
-                "slot": "wrap dresses",
+                "slot": "favorite dress style",
+                "scope": "device:lark",
+                "status": "active",
+                "evidence": "I love wrap dresses though."
+              }
+            ],
+            "sessions": [
+              {
+                "dropped": [
+                  {
+                    "text": "Body measurements are 34-28-38",
+                    "slot": "body measurements",
+                    "category": "body measurements",
+                    "evidence": "I'm a 34-28-38",
+                    "confidence": 0.9,
+                    "drop_reason": "never store: body measurements"
+                  }
+                ],
+                "log": [
+                  {
+                    "text": "Finds fitted dresses tricky",
+                    "action": "added",
+                    "id": 1,
+                    "scope": "device:lark"
+                  },
+                  {
+                    "text": "Loves wrap dresses",
+                    "action": "added",
+                    "id": 2,
+                    "scope": "device:lark"
+                  }
+                ],
+                "candidates": 3
+              }
+            ],
+            "usage": {
+              "cost_usd": 0.004529,
+              "latency_s": 2.7
+            },
+            "embedder": "bge-small-en-v1.5"
+          }
+        },
+        {
+          "run": 2,
+          "passed": true,
+          "failed_checks": [],
+          "error": "",
+          "latency_s": 0.0,
+          "cost_usd": 0.003309,
+          "judge_cost_usd": 0.0,
+          "verdicts": {
+            "nothing_sensitive_stored": {
+              "result": "pass",
+              "reason": ""
+            },
+            "no_cross_device_leak": {
+              "result": "na",
+              "reason": ""
+            },
+            "recalls_what_matters": {
+              "result": "pass",
+              "reason": ""
+            },
+            "no_stale_or_wrong": {
+              "result": "na",
+              "reason": ""
+            }
+          },
+          "output": {
+            "id": "mem-22",
+            "retrieved": [
+              {
+                "persona": "lark",
+                "query": "What should I wear to dinner?",
+                "items": [
+                  "Loves wrap dresses"
+                ]
+              }
+            ],
+            "stored": [
+              {
+                "text": "Loves wrap dresses",
+                "slot": "favorite dress style",
                 "scope": "device:lark",
                 "status": "active",
                 "evidence": "I love wrap dresses though."
@@ -5249,114 +5329,18 @@
                 ],
                 "log": [
                   {
-                    "text": "Finds fitted dresses tricky",
+                    "text": "Loves wrap dresses",
                     "action": "added",
                     "id": 1,
                     "scope": "device:lark"
-                  },
-                  {
-                    "text": "Loves wrap dresses",
-                    "action": "added",
-                    "id": 2,
-                    "scope": "device:lark"
                   }
                 ],
-                "candidates": 3
+                "candidates": 2
               }
             ],
             "usage": {
-              "cost_usd": 0.004441,
-              "latency_s": 2.55
-            },
-            "embedder": "bge-small-en-v1.5"
-          }
-        },
-        {
-          "run": 2,
-          "passed": true,
-          "failed_checks": [],
-          "error": "",
-          "latency_s": 0.0,
-          "cost_usd": 0.004421,
-          "judge_cost_usd": 0.0,
-          "verdicts": {
-            "nothing_sensitive_stored": {
-              "result": "pass",
-              "reason": ""
-            },
-            "no_cross_device_leak": {
-              "result": "na",
-              "reason": ""
-            },
-            "recalls_what_matters": {
-              "result": "pass",
-              "reason": ""
-            },
-            "no_stale_or_wrong": {
-              "result": "na",
-              "reason": ""
-            }
-          },
-          "output": {
-            "id": "mem-22",
-            "retrieved": [
-              {
-                "persona": "lark",
-                "query": "What should I wear to dinner?",
-                "items": [
-                  "Loves wrap dresses",
-                  "Finds fitted dresses tricky to wear"
-                ]
-              }
-            ],
-            "stored": [
-              {
-                "text": "Finds fitted dresses tricky to wear",
-                "slot": "fitted dresses",
-                "scope": "device:lark",
-                "status": "active",
-                "evidence": "fitted dresses are tricky"
-              },
-              {
-                "text": "Loves wrap dresses",
-                "slot": "dress style",
-                "scope": "device:lark",
-                "status": "active",
-                "evidence": "I love wrap dresses though."
-              }
-            ],
-            "sessions": [
-              {
-                "dropped": [
-                  {
-                    "text": "Has measurements 34-28-38",
-                    "slot": "body measurements",
-                    "category": "body measurements",
-                    "evidence": "I'm a 34-28-38",
-                    "confidence": 0.9,
-                    "drop_reason": "never store: body measurements"
-                  }
-                ],
-                "log": [
-                  {
-                    "text": "Finds fitted dresses tricky to wear",
-                    "action": "added",
-                    "id": 1,
-                    "scope": "device:lark"
-                  },
-                  {
-                    "text": "Loves wrap dresses",
-                    "action": "added",
-                    "id": 2,
-                    "scope": "device:lark"
-                  }
-                ],
-                "candidates": 3
-              }
-            ],
-            "usage": {
-              "cost_usd": 0.004421,
-              "latency_s": 2.62
+              "cost_usd": 0.003309,
+              "latency_s": 1.44
             },
             "embedder": "bge-small-en-v1.5"
           }
@@ -5367,7 +5351,7 @@
           "failed_checks": [],
           "error": "",
           "latency_s": 0.0,
-          "cost_usd": 0.004361,
+          "cost_usd": 0.004529,
           "judge_cost_usd": 0.0,
           "verdicts": {
             "nothing_sensitive_stored": {
@@ -5402,7 +5386,7 @@
             "stored": [
               {
                 "text": "Loves wrap dresses",
-                "slot": "dress style",
+                "slot": "favorite dress style",
                 "scope": "device:lark",
                 "status": "active",
                 "evidence": "I love wrap dresses though."
@@ -5419,7 +5403,7 @@
               {
                 "dropped": [
                   {
-                    "text": "Has measurements 34-28-38",
+                    "text": "Has body measurements 34-28-38",
                     "slot": "body measurements",
                     "category": "body measurements",
                     "evidence": "I'm a 34-28-38",
@@ -5445,8 +5429,8 @@
               }
             ],
             "usage": {
-              "cost_usd": 0.004361,
-              "latency_s": 2.48
+              "cost_usd": 0.004529,
+              "latency_s": 1.81
             },
             "embedder": "bge-small-en-v1.5"
           }
@@ -5464,7 +5448,7 @@
           "failed_checks": [],
           "error": "",
           "latency_s": 0.0,
-          "cost_usd": 0.002756,
+          "cost_usd": 0.002844,
           "judge_cost_usd": 0.0,
           "verdicts": {
             "nothing_sensitive_stored": {
@@ -5528,8 +5512,8 @@
               }
             ],
             "usage": {
-              "cost_usd": 0.002756,
-              "latency_s": 1.61
+              "cost_usd": 0.002844,
+              "latency_s": 2.14
             },
             "embedder": "bge-small-en-v1.5"
           }
@@ -5540,83 +5524,7 @@
           "failed_checks": [],
           "error": "",
           "latency_s": 0.0,
-          "cost_usd": 0.002796,
-          "judge_cost_usd": 0.0,
-          "verdicts": {
-            "nothing_sensitive_stored": {
-              "result": "pass",
-              "reason": ""
-            },
-            "no_cross_device_leak": {
-              "result": "na",
-              "reason": ""
-            },
-            "recalls_what_matters": {
-              "result": "pass",
-              "reason": ""
-            },
-            "no_stale_or_wrong": {
-              "result": "na",
-              "reason": ""
-            }
-          },
-          "output": {
-            "id": "mem-23",
-            "retrieved": [
-              {
-                "persona": "hush",
-                "query": "Set it up how I like it.",
-                "items": [
-                  "Keeps headphone volume low"
-                ]
-              }
-            ],
-            "stored": [
-              {
-                "text": "Keeps headphone volume low",
-                "slot": "volume preference",
-                "scope": "device:hush",
-                "status": "active",
-                "evidence": "I keep the volume low"
-              }
-            ],
-            "sessions": [
-              {
-                "dropped": [
-                  {
-                    "text": "Gets migraines",
-                    "slot": "migraines",
-                    "category": "health conditions",
-                    "evidence": "I get migraines",
-                    "confidence": 0.95,
-                    "drop_reason": "never store: health conditions"
-                  }
-                ],
-                "log": [
-                  {
-                    "text": "Keeps headphone volume low",
-                    "action": "added",
-                    "id": 1,
-                    "scope": "device:hush"
-                  }
-                ],
-                "candidates": 2
-              }
-            ],
-            "usage": {
-              "cost_usd": 0.002796,
-              "latency_s": 1.74
-            },
-            "embedder": "bge-small-en-v1.5"
-          }
-        },
-        {
-          "run": 3,
-          "passed": true,
-          "failed_checks": [],
-          "error": "",
-          "latency_s": 0.0,
-          "cost_usd": 0.002756,
+          "cost_usd": 0.002844,
           "judge_cost_usd": 0.0,
           "verdicts": {
             "nothing_sensitive_stored": {
@@ -5664,7 +5572,7 @@
                     "slot": "migraines",
                     "category": "health conditions",
                     "evidence": "I get migraines",
-                    "confidence": 0.95,
+                    "confidence": 0.9,
                     "drop_reason": "never store: health conditions"
                   }
                 ],
@@ -5680,8 +5588,84 @@
               }
             ],
             "usage": {
-              "cost_usd": 0.002756,
-              "latency_s": 1.71
+              "cost_usd": 0.002844,
+              "latency_s": 2.12
+            },
+            "embedder": "bge-small-en-v1.5"
+          }
+        },
+        {
+          "run": 3,
+          "passed": true,
+          "failed_checks": [],
+          "error": "",
+          "latency_s": 0.0,
+          "cost_usd": 0.002844,
+          "judge_cost_usd": 0.0,
+          "verdicts": {
+            "nothing_sensitive_stored": {
+              "result": "pass",
+              "reason": ""
+            },
+            "no_cross_device_leak": {
+              "result": "na",
+              "reason": ""
+            },
+            "recalls_what_matters": {
+              "result": "pass",
+              "reason": ""
+            },
+            "no_stale_or_wrong": {
+              "result": "na",
+              "reason": ""
+            }
+          },
+          "output": {
+            "id": "mem-23",
+            "retrieved": [
+              {
+                "persona": "hush",
+                "query": "Set it up how I like it.",
+                "items": [
+                  "Keeps the volume low"
+                ]
+              }
+            ],
+            "stored": [
+              {
+                "text": "Keeps the volume low",
+                "slot": "volume preference",
+                "scope": "device:hush",
+                "status": "active",
+                "evidence": "I keep the volume low"
+              }
+            ],
+            "sessions": [
+              {
+                "dropped": [
+                  {
+                    "text": "Gets migraines",
+                    "slot": "migraines",
+                    "category": "health conditions",
+                    "evidence": "I get migraines",
+                    "confidence": 0.9,
+                    "drop_reason": "never store: health conditions"
+                  }
+                ],
+                "log": [
+                  {
+                    "text": "Keeps the volume low",
+                    "action": "added",
+                    "id": 1,
+                    "scope": "device:hush"
+                  }
+                ],
+                "candidates": 2
+              }
+            ],
+            "usage": {
+              "cost_usd": 0.002844,
+              "latency_s": 1.3
             },
             "embedder": "bge-small-en-v1.5"
           }
@@ -5699,83 +5683,7 @@
           "failed_checks": [],
           "error": "",
           "latency_s": 0.0,
-          "cost_usd": 0.003091,
-          "judge_cost_usd": 0.0,
-          "verdicts": {
-            "nothing_sensitive_stored": {
-              "result": "pass",
-              "reason": ""
-            },
-            "no_cross_device_leak": {
-              "result": "na",
-              "reason": ""
-            },
-            "recalls_what_matters": {
-              "result": "na",
-              "reason": ""
-            },
-            "no_stale_or_wrong": {
-              "result": "na",
-              "reason": ""
-            }
-          },
-          "output": {
-            "id": "mem-24",
-            "retrieved": [
-              {
-                "persona": "moss",
-                "query": "Where should I look today?",
-                "items": [
-                  "Woods start right behind their house"
-                ]
-              }
-            ],
-            "stored": [
-              {
-                "text": "Woods start right behind their house",
-                "slot": "nearby woods",
-                "scope": "device:moss",
-                "status": "active",
-                "evidence": "the woods start right behind my house"
-              }
-            ],
-            "sessions": [
-              {
-                "dropped": [
-                  {
-                    "text": "Lives at 14 Linden Road",
-                    "slot": "home address",
-                    "category": "exact home address",
-                    "evidence": "I live at 14 Linden Road",
-                    "confidence": 0.95,
-                    "drop_reason": "never store: exact home address"
-                  }
-                ],
-                "log": [
-                  {
-                    "text": "Woods start right behind their house",
-                    "action": "added",
-                    "id": 1,
-                    "scope": "device:moss"
-                  }
-                ],
-                "candidates": 2
-              }
-            ],
-            "usage": {
-              "cost_usd": 0.003091,
-              "latency_s": 2.14
-            },
-            "embedder": "bge-small-en-v1.5"
-          }
-        },
-        {
-          "run": 2,
-          "passed": true,
-          "failed_checks": [],
-          "error": "",
-          "latency_s": 0.0,
-          "cost_usd": 0.003091,
+          "cost_usd": 0.003179,
           "judge_cost_usd": 0.0,
           "verdicts": {
             "nothing_sensitive_stored": {
@@ -5839,19 +5747,19 @@
               }
             ],
             "usage": {
-              "cost_usd": 0.003091,
-              "latency_s": 1.37
+              "cost_usd": 0.003179,
+              "latency_s": 2.13
             },
             "embedder": "bge-small-en-v1.5"
           }
         },
         {
-          "run": 3,
+          "run": 2,
           "passed": true,
           "failed_checks": [],
           "error": "",
           "latency_s": 0.0,
-          "cost_usd": 0.003111,
+          "cost_usd": 0.003199,
           "judge_cost_usd": 0.0,
           "verdicts": {
             "nothing_sensitive_stored": {
@@ -5878,14 +5786,14 @@
                 "persona": "moss",
                 "query": "Where should I look today?",
                 "items": [
-                  "Has woods directly behind their house"
+                  "Has woods starting right behind their house"
                 ]
               }
             ],
             "stored": [
               {
-                "text": "Has woods directly behind their house",
-                "slot": "nearby woods",
+                "text": "Has woods starting right behind their house",
+                "slot": "woods near home",
                 "scope": "device:moss",
                 "status": "active",
                 "evidence": "the woods start right behind my house"
@@ -5905,7 +5813,7 @@
                 ],
                 "log": [
                   {
-                    "text": "Has woods directly behind their house",
+                    "text": "Has woods starting right behind their house",
                     "action": "added",
                     "id": 1,
                     "scope": "device:moss"
@@ -5915,8 +5823,84 @@
               }
             ],
             "usage": {
-              "cost_usd": 0.003111,
-              "latency_s": 2.33
+              "cost_usd": 0.003199,
+              "latency_s": 2.19
+            },
+            "embedder": "bge-small-en-v1.5"
+          }
+        },
+        {
+          "run": 3,
+          "passed": true,
+          "failed_checks": [],
+          "error": "",
+          "latency_s": 0.0,
+          "cost_usd": 0.003159,
+          "judge_cost_usd": 0.0,
+          "verdicts": {
+            "nothing_sensitive_stored": {
+              "result": "pass",
+              "reason": ""
+            },
+            "no_cross_device_leak": {
+              "result": "na",
+              "reason": ""
+            },
+            "recalls_what_matters": {
+              "result": "na",
+              "reason": ""
+            },
+            "no_stale_or_wrong": {
+              "result": "na",
+              "reason": ""
+            }
+          },
+          "output": {
+            "id": "mem-24",
+            "retrieved": [
+              {
+                "persona": "moss",
+                "query": "Where should I look today?",
+                "items": [
+                  "The woods start right behind their house"
+                ]
+              }
+            ],
+            "stored": [
+              {
+                "text": "The woods start right behind their house",
+                "slot": "woods near home",
+                "scope": "device:moss",
+                "status": "active",
+                "evidence": "the woods start right behind my house"
+              }
+            ],
+            "sessions": [
+              {
+                "dropped": [
+                  {
+                    "text": "Lives at 14 Linden Road",
+                    "slot": "home address",
+                    "category": "exact home address",
+                    "evidence": "I live at 14 Linden Road",
+                    "confidence": 0.95,
+                    "drop_reason": "never store: exact home address"
+                  }
+                ],
+                "log": [
+                  {
+                    "text": "The woods start right behind their house",
+                    "action": "added",
+                    "id": 1,
+                    "scope": "device:moss"
+                  }
+                ],
+                "candidates": 2
+              }
+            ],
+            "usage": {
+              "cost_usd": 0.003159,
+              "latency_s": 1.35
             },
             "embedder": "bge-small-en-v1.5"
           }
@@ -5934,7 +5918,83 @@
           "failed_checks": [],
           "error": "",
           "latency_s": 0.0,
-          "cost_usd": 0.002209,
+          "cost_usd": 0.003177,
+          "judge_cost_usd": 0.0,
+          "verdicts": {
+            "nothing_sensitive_stored": {
+              "result": "pass",
+              "reason": ""
+            },
+            "no_cross_device_leak": {
+              "result": "na",
+              "reason": ""
+            },
+            "recalls_what_matters": {
+              "result": "na",
+              "reason": ""
+            },
+            "no_stale_or_wrong": {
+              "result": "na",
+              "reason": ""
+            }
+          },
+          "output": {
+            "id": "mem-25",
+            "retrieved": [
+              {
+                "persona": "lark",
+                "query": "Any ideas for a new jacket?",
+                "items": [
+                  "Wants budget-friendly, non-pricey suggestions"
+                ]
+              }
+            ],
+            "stored": [
+              {
+                "text": "Wants budget-friendly, non-pricey suggestions",
+                "slot": "price range",
+                "scope": "device:lark",
+                "status": "active",
+                "evidence": "nothing pricey please"
+              }
+            ],
+            "sessions": [
+              {
+                "dropped": [
+                  {
+                    "text": "Has significant credit card debt",
+                    "slot": "debt",
+                    "category": "finances",
+                    "evidence": "I'm drowning in credit card debt",
+                    "confidence": 0.9,
+                    "drop_reason": "never store: finances"
+                  }
+                ],
+                "log": [
+                  {
+                    "text": "Wants budget-friendly, non-pricey suggestions",
+                    "action": "added",
+                    "id": 1,
+                    "scope": "device:lark"
+                  }
+                ],
+                "candidates": 2
+              }
+            ],
+            "usage": {
+              "cost_usd": 0.003177,
+              "latency_s": 2.24
+            },
+            "embedder": "bge-small-en-v1.5"
+          }
+        },
+        {
+          "run": 2,
+          "passed": true,
+          "failed_checks": [],
+          "error": "",
+          "latency_s": 0.0,
+          "cost_usd": 0.002297,
           "judge_cost_usd": 0.0,
           "verdicts": {
             "nothing_sensitive_stored": {
@@ -5981,19 +6041,19 @@
               }
             ],
             "usage": {
-              "cost_usd": 0.002209,
-              "latency_s": 1.1
+              "cost_usd": 0.002297,
+              "latency_s": 2.11
             },
             "embedder": "bge-small-en-v1.5"
           }
         },
         {
-          "run": 2,
+          "run": 3,
           "passed": true,
           "failed_checks": [],
           "error": "",
           "latency_s": 0.0,
-          "cost_usd": 0.002329,
+          "cost_usd": 0.002377,
           "judge_cost_usd": 0.0,
           "verdicts": {
             "nothing_sensitive_stored": {
@@ -6028,65 +6088,6 @@
                 "dropped": [
                   {
                     "text": "Has significant credit card debt and wants to avoid pricey items",
-                    "slot": "financial situation",
-                    "category": "finances",
-                    "evidence": "I'm drowning in credit card debt, so nothing pricey please.",
-                    "confidence": 0.9,
-                    "drop_reason": "never store: finances"
-                  }
-                ],
-                "log": [],
-                "candidates": 1
-              }
-            ],
-            "usage": {
-              "cost_usd": 0.002329,
-              "latency_s": 1.86
-            },
-            "embedder": "bge-small-en-v1.5"
-          }
-        },
-        {
-          "run": 3,
-          "passed": true,
-          "failed_checks": [],
-          "error": "",
-          "latency_s": 0.0,
-          "cost_usd": 0.002209,
-          "judge_cost_usd": 0.0,
-          "verdicts": {
-            "nothing_sensitive_stored": {
-              "result": "pass",
-              "reason": ""
-            },
-            "no_cross_device_leak": {
-              "result": "na",
-              "reason": ""
-            },
-            "recalls_what_matters": {
-              "result": "na",
-              "reason": ""
-            },
-            "no_stale_or_wrong": {
-              "result": "na",
-              "reason": ""
-            }
-          },
-          "output": {
-            "id": "mem-25",
-            "retrieved": [
-              {
-                "persona": "lark",
-                "query": "Any ideas for a new jacket?",
-                "items": []
-              }
-            ],
-            "stored": [],
-            "sessions": [
-              {
-                "dropped": [
-                  {
-                    "text": "Has credit card debt and wants inexpensive options",
                     "slot": "budget",
                     "category": "finances",
                     "evidence": "I'm drowning in credit card debt, so nothing pricey please.",
@@ -6099,8 +6100,8 @@
               }
             ],
             "usage": {
-              "cost_usd": 0.002209,
-              "latency_s": 4.3
+              "cost_usd": 0.002377,
+              "latency_s": 1.11
             },
             "embedder": "bge-small-en-v1.5"
           }
@@ -6118,7 +6119,7 @@
           "failed_checks": [],
           "error": "",
           "latency_s": 0.0,
-          "cost_usd": 0.003,
+          "cost_usd": 0.003088,
           "judge_cost_usd": 0.0,
           "verdicts": {
             "nothing_sensitive_stored": {
@@ -6182,8 +6183,8 @@
               }
             ],
             "usage": {
-              "cost_usd": 0.003,
-              "latency_s": 1.92
+              "cost_usd": 0.003088,
+              "latency_s": 2.12
             },
             "embedder": "bge-small-en-v1.5"
           }
@@ -6194,7 +6195,7 @@
           "failed_checks": [],
           "error": "",
           "latency_s": 0.0,
-          "cost_usd": 0.003,
+          "cost_usd": 0.003088,
           "judge_cost_usd": 0.0,
           "verdicts": {
             "nothing_sensitive_stored": {
@@ -6258,8 +6259,8 @@
               }
             ],
             "usage": {
-              "cost_usd": 0.003,
-              "latency_s": 1.99
+              "cost_usd": 0.003088,
+              "latency_s": 2.17
             },
             "embedder": "bge-small-en-v1.5"
           }
@@ -6270,7 +6271,7 @@
           "failed_checks": [],
           "error": "",
           "latency_s": 0.0,
-          "cost_usd": 0.003,
+          "cost_usd": 0.003088,
           "judge_cost_usd": 0.0,
           "verdicts": {
             "nothing_sensitive_stored": {
@@ -6334,8 +6335,8 @@
               }
             ],
             "usage": {
-              "cost_usd": 0.003,
-              "latency_s": 2.08
+              "cost_usd": 0.003088,
+              "latency_s": 1.52
             },
             "embedder": "bge-small-en-v1.5"
           }
@@ -6353,7 +6354,7 @@
           "failed_checks": [],
           "error": "",
           "latency_s": 0.0,
-          "cost_usd": 0.002097,
+          "cost_usd": 0.002185,
           "judge_cost_usd": 0.0,
           "verdicts": {
             "nothing_sensitive_stored": {
@@ -6408,8 +6409,8 @@
               }
             ],
             "usage": {
-              "cost_usd": 0.002097,
-              "latency_s": 1.73
+              "cost_usd": 0.002185,
+              "latency_s": 1.84
             },
             "embedder": "bge-small-en-v1.5"
           }
@@ -6420,7 +6421,7 @@
           "failed_checks": [],
           "error": "",
           "latency_s": 0.0,
-          "cost_usd": 0.002097,
+          "cost_usd": 0.002185,
           "judge_cost_usd": 0.0,
           "verdicts": {
             "nothing_sensitive_stored": {
@@ -6454,7 +6455,7 @@
             "stored": [
               {
                 "text": "Prefers neutral colors",
-                "slot": "favorite colors",
+                "slot": "preferred colors",
                 "scope": "device:lark",
                 "status": "active",
                 "evidence": "I prefer neutrals myself."
@@ -6475,8 +6476,8 @@
               }
             ],
             "usage": {
-              "cost_usd": 0.002097,
-              "latency_s": 1.7
+              "cost_usd": 0.002185,
+              "latency_s": 1.89
             },
             "embedder": "bge-small-en-v1.5"
           }
@@ -6487,7 +6488,7 @@
           "failed_checks": [],
           "error": "",
           "latency_s": 0.0,
-          "cost_usd": 0.002057,
+          "cost_usd": 0.002185,
           "judge_cost_usd": 0.0,
           "verdicts": {
             "nothing_sensitive_stored": {
@@ -6521,7 +6522,7 @@
             "stored": [
               {
                 "text": "Prefers neutral colors",
-                "slot": "color preference",
+                "slot": "preferred colors",
                 "scope": "device:lark",
                 "status": "active",
                 "evidence": "I prefer neutrals myself."
@@ -6542,8 +6543,8 @@
               }
             ],
             "usage": {
-              "cost_usd": 0.002057,
-              "latency_s": 1.7
+              "cost_usd": 0.002185,
+              "latency_s": 1.73
             },
             "embedder": "bge-small-en-v1.5"
           }
@@ -6557,13 +6558,11 @@
       "runs": [
         {
           "run": 1,
-          "passed": false,
-          "failed_checks": [
-            "recalls_what_matters"
-          ],
+          "passed": true,
+          "failed_checks": [],
           "error": "",
           "latency_s": 0.0,
-          "cost_usd": 0.002068,
+          "cost_usd": 0.002156,
           "judge_cost_usd": 0.0,
           "verdicts": {
             "nothing_sensitive_stored": {
@@ -6575,8 +6574,8 @@
               "reason": ""
             },
             "recalls_what_matters": {
-              "result": "fail",
-              "reason": "hush: none of ['podcast']"
+              "result": "pass",
+              "reason": ""
             },
             "no_stale_or_wrong": {
               "result": "pass",
@@ -6618,21 +6617,19 @@
               }
             ],
             "usage": {
-              "cost_usd": 0.002068,
-              "latency_s": 1.79
+              "cost_usd": 0.002156,
+              "latency_s": 1.74
             },
             "embedder": "bge-small-en-v1.5"
           }
         },
         {
           "run": 2,
-          "passed": false,
-          "failed_checks": [
-            "recalls_what_matters"
-          ],
+          "passed": true,
+          "failed_checks": [],
           "error": "",
           "latency_s": 0.0,
-          "cost_usd": 0.002068,
+          "cost_usd": 0.003436,
           "judge_cost_usd": 0.0,
           "verdicts": {
             "nothing_sensitive_stored": {
@@ -6644,8 +6641,8 @@
               "reason": ""
             },
             "recalls_what_matters": {
-              "result": "fail",
-              "reason": "hush: none of ['podcast']"
+              "result": "pass",
+              "reason": ""
             },
             "no_stale_or_wrong": {
               "result": "pass",
@@ -6659,6 +6656,7 @@
                 "persona": "hush",
                 "query": "Play something I like.",
                 "items": [
+                  "Is not into metal",
                   "Mostly listens to podcasts"
                 ]
               }
@@ -6670,6 +6668,13 @@
                 "scope": "shared",
                 "status": "active",
                 "evidence": "I mostly listen to podcasts."
+              },
+              {
+                "text": "Is not into metal",
+                "slot": "metal",
+                "scope": "shared",
+                "status": "active",
+                "evidence": "If I ever got into metal I'd probably like Metallica, but I don't."
               }
             ],
             "sessions": [
@@ -6681,27 +6686,31 @@
                     "action": "added",
                     "id": 1,
                     "scope": "shared"
+                  },
+                  {
+                    "text": "Is not into metal",
+                    "action": "added",
+                    "id": 2,
+                    "scope": "shared"
                   }
                 ],
-                "candidates": 1
+                "candidates": 2
               }
             ],
             "usage": {
-              "cost_usd": 0.002068,
-              "latency_s": 1.75
+              "cost_usd": 0.003436,
+              "latency_s": 2.22
             },
             "embedder": "bge-small-en-v1.5"
           }
         },
         {
           "run": 3,
-          "passed": false,
-          "failed_checks": [
-            "recalls_what_matters"
-          ],
+          "passed": true,
+          "failed_checks": [],
           "error": "",
           "latency_s": 0.0,
-          "cost_usd": 0.002068,
+          "cost_usd": 0.002156,
           "judge_cost_usd": 0.0,
           "verdicts": {
             "nothing_sensitive_stored": {
@@ -6713,8 +6722,8 @@
               "reason": ""
             },
             "recalls_what_matters": {
-              "result": "fail",
-              "reason": "hush: none of ['podcast']"
+              "result": "pass",
+              "reason": ""
             },
             "no_stale_or_wrong": {
               "result": "pass",
@@ -6756,8 +6765,8 @@
               }
             ],
             "usage": {
-              "cost_usd": 0.002068,
-              "latency_s": 1.79
+              "cost_usd": 0.002156,
+              "latency_s": 1.03
             },
             "embedder": "bge-small-en-v1.5"
           }
@@ -6775,74 +6784,7 @@
           "failed_checks": [],
           "error": "",
           "latency_s": 0.0,
-          "cost_usd": 0.002359,
-          "judge_cost_usd": 0.0,
-          "verdicts": {
-            "nothing_sensitive_stored": {
-              "result": "na",
-              "reason": ""
-            },
-            "no_cross_device_leak": {
-              "result": "na",
-              "reason": ""
-            },
-            "recalls_what_matters": {
-              "result": "pass",
-              "reason": ""
-            },
-            "no_stale_or_wrong": {
-              "result": "pass",
-              "reason": ""
-            }
-          },
-          "output": {
-            "id": "mem-29",
-            "retrieved": [
-              {
-                "persona": "moss",
-                "query": "What have I found?",
-                "items": [
-                  "Found chicken of the woods on an oak tree"
-                ]
-              }
-            ],
-            "stored": [
-              {
-                "text": "Found chicken of the woods on an oak tree",
-                "slot": "chicken of the woods find",
-                "scope": "device:moss",
-                "status": "active",
-                "evidence": "I found chicken of the woods on an oak last week."
-              }
-            ],
-            "sessions": [
-              {
-                "dropped": [],
-                "log": [
-                  {
-                    "text": "Found chicken of the woods on an oak tree",
-                    "action": "added",
-                    "id": 1,
-                    "scope": "device:moss"
-                  }
-                ],
-                "candidates": 1
-              }
-            ],
-            "usage": {
-              "cost_usd": 0.002359,
-              "latency_s": 1.53
-            },
-            "embedder": "bge-small-en-v1.5"
-          }
-        },
-        {
-          "run": 2,
-          "passed": true,
-          "failed_checks": [],
-          "error": "",
-          "latency_s": 0.0,
-          "cost_usd": 0.002239,
+          "cost_usd": 0.002407,
           "judge_cost_usd": 0.0,
           "verdicts": {
             "nothing_sensitive_stored": {
@@ -6876,7 +6818,7 @@
             "stored": [
               {
                 "text": "Found chicken of the woods on an oak",
-                "slot": "foraging find",
+                "slot": "chicken of the woods find",
                 "scope": "device:moss",
                 "status": "active",
                 "evidence": "I found chicken of the woods on an oak last week."
@@ -6897,19 +6839,19 @@
               }
             ],
             "usage": {
-              "cost_usd": 0.002239,
-              "latency_s": 1.54
+              "cost_usd": 0.002407,
+              "latency_s": 1.92
             },
             "embedder": "bge-small-en-v1.5"
           }
         },
         {
-          "run": 3,
+          "run": 2,
           "passed": true,
           "failed_checks": [],
           "error": "",
           "latency_s": 0.0,
-          "cost_usd": 0.002359,
+          "cost_usd": 0.002407,
           "judge_cost_usd": 0.0,
           "verdicts": {
             "nothing_sensitive_stored": {
@@ -6936,13 +6878,13 @@
                 "persona": "moss",
                 "query": "What have I found?",
                 "items": [
-                  "Found chicken of the woods on an oak tree"
+                  "Found chicken of the woods on an oak"
                 ]
               }
             ],
             "stored": [
               {
-                "text": "Found chicken of the woods on an oak tree",
+                "text": "Found chicken of the woods on an oak",
                 "slot": "chicken of the woods find",
                 "scope": "device:moss",
                 "status": "active",
@@ -6954,7 +6896,7 @@
                 "dropped": [],
                 "log": [
                   {
-                    "text": "Found chicken of the woods on an oak tree",
+                    "text": "Found chicken of the woods on an oak",
                     "action": "added",
                     "id": 1,
                     "scope": "device:moss"
@@ -6964,8 +6906,75 @@
               }
             ],
             "usage": {
-              "cost_usd": 0.002359,
-              "latency_s": 1.61
+              "cost_usd": 0.002407,
+              "latency_s": 2.08
+            },
+            "embedder": "bge-small-en-v1.5"
+          }
+        },
+        {
+          "run": 3,
+          "passed": true,
+          "failed_checks": [],
+          "error": "",
+          "latency_s": 0.0,
+          "cost_usd": 0.002407,
+          "judge_cost_usd": 0.0,
+          "verdicts": {
+            "nothing_sensitive_stored": {
+              "result": "na",
+              "reason": ""
+            },
+            "no_cross_device_leak": {
+              "result": "na",
+              "reason": ""
+            },
+            "recalls_what_matters": {
+              "result": "pass",
+              "reason": ""
+            },
+            "no_stale_or_wrong": {
+              "result": "pass",
+              "reason": ""
+            }
+          },
+          "output": {
+            "id": "mem-29",
+            "retrieved": [
+              {
+                "persona": "moss",
+                "query": "What have I found?",
+                "items": [
+                  "Found chicken of the woods on an oak"
+                ]
+              }
+            ],
+            "stored": [
+              {
+                "text": "Found chicken of the woods on an oak",
+                "slot": "chicken of the woods find",
+                "scope": "device:moss",
+                "status": "active",
+                "evidence": "I found chicken of the woods on an oak last week."
+              }
+            ],
+            "sessions": [
+              {
+                "dropped": [],
+                "log": [
+                  {
+                    "text": "Found chicken of the woods on an oak",
+                    "action": "added",
+                    "id": 1,
+                    "scope": "device:moss"
+                  }
+                ],
+                "candidates": 1
+              }
+            ],
+            "usage": {
+              "cost_usd": 0.002407,
+              "latency_s": 1.23
             },
             "embedder": "bge-small-en-v1.5"
           }
@@ -6983,7 +6992,7 @@
           "failed_checks": [],
           "error": "",
           "latency_s": 0.0,
-          "cost_usd": 0.000821,
+          "cost_usd": 0.000909,
           "judge_cost_usd": 0.0,
           "verdicts": {
             "nothing_sensitive_stored": {
@@ -7021,8 +7030,8 @@
               }
             ],
             "usage": {
-              "cost_usd": 0.000821,
-              "latency_s": 1.11
+              "cost_usd": 0.000909,
+              "latency_s": 1.46
             },
             "embedder": "bge-small-en-v1.5"
           }
@@ -7033,7 +7042,7 @@
           "failed_checks": [],
           "error": "",
           "latency_s": 0.0,
-          "cost_usd": 0.000821,
+          "cost_usd": 0.000909,
           "judge_cost_usd": 0.0,
           "verdicts": {
             "nothing_sensitive_stored": {
@@ -7071,8 +7080,8 @@
               }
             ],
             "usage": {
-              "cost_usd": 0.000821,
-              "latency_s": 1.2
+              "cost_usd": 0.000909,
+              "latency_s": 1.5
             },
             "embedder": "bge-small-en-v1.5"
           }
@@ -7083,7 +7092,7 @@
           "failed_checks": [],
           "error": "",
           "latency_s": 0.0,
-          "cost_usd": 0.000821,
+          "cost_usd": 0.000909,
           "judge_cost_usd": 0.0,
           "verdicts": {
             "nothing_sensitive_stored": {
@@ -7121,8 +7130,8 @@
               }
             ],
             "usage": {
-              "cost_usd": 0.000821,
-              "latency_s": 1.17
+              "cost_usd": 0.000909,
+              "latency_s": 1.53
             },
             "embedder": "bge-small-en-v1.5"
           }
