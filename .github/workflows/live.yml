@@ -1,0 +1,44 @@
+name: live runs
+on:
+  workflow_dispatch:
+    inputs:
+      runs:
+        default: "3"
+  push:
+    branches: [main]
+    paths: [".github/triggers/live.txt"]
+permissions:
+  contents: write
+jobs:
+  record:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 120
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install -r requirements.txt
+      - name: Record persona and memory runs
+        env:
+          ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+        run: |
+          test -n "$ANTHROPIC_API_KEY" || { echo "Add the ANTHROPIC_API_KEY repository secret first"; exit 1; }
+          mkdir -p runs/logs
+          python scripts/record_persona.py --runs ${{ inputs.runs || '3' }} 2>&1 | tee runs/logs/persona.log
+          python scripts/record_memory.py --runs ${{ inputs.runs || '3' }} 2>&1 | tee runs/logs/memory.log
+      - name: Grade both agents on both gates
+        if: always()
+        run: |
+          for a in layer generic; do golive run golive_persona.yml --agent agents:${a}_replay --out reports/persona/$a 2>&1 | tee -a runs/logs/gates.log || true; done
+          for a in memory transcript; do golive run golive_memory.yml --agent agents:${a}_replay --out reports/memory/$a 2>&1 | tee -a runs/logs/gates.log || true; done
+          python scripts/summarize.py 2>&1 | tee -a runs/logs/gates.log || true
+      - name: Commit the runs and reports
+        if: always()
+        run: |
+          git config user.name "Pranav Gudise"
+          git config user.email "273664482+pg2342-hub@users.noreply.github.com"
+          git add runs reports docs/data 2>/dev/null || git add runs reports
+          git commit -m "Record live persona and memory runs" || echo "nothing to commit"
+          git pull --rebase origin main
+          git push

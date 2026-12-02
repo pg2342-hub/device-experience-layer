@@ -1,0 +1,6 @@
+name: Persona go-live gate
+cases: evals/persona_cases.jsonl
+checks: evals.persona_checks:checks
+agent: agents:layer_replay
+gate: evals/persona_gate.yml
+runs: 3

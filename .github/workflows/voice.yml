@@ -1,0 +1,43 @@
+name: voice loop
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: [".github/triggers/voice.txt"]
+permissions:
+  contents: write
+jobs:
+  voice:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install -r requirements-voice.txt
+      - name: LiveKit server, Piper voices, Whisper and VAD weights
+        run: |
+          curl -sSL https://get.livekit.io | bash
+          python -m piper.download_voices en_US-lessac-medium en_US-amy-medium en_GB-alan-medium en_US-ryan-medium --data-dir .voices
+          python -c "from faster_whisper import WhisperModel; WhisperModel('base.en', device='cpu', compute_type='int8')"
+          python -m livekit.agents download-files || true
+      - name: Talk to each persona through a LiveKit room
+        env:
+          ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+        run: |
+          test -n "$ANTHROPIC_API_KEY" || { echo "Add the ANTHROPIC_API_KEY repository secret first"; exit 1; }
+          mkdir -p runs/logs runs/voice
+          (livekit-server --dev > runs/logs/livekit-server.log 2>&1 &)
+          sleep 3
+          python -m voice.run_eval 2>&1 | tee runs/logs/voice.log
+          python scripts/summarize.py || true
+      - name: Commit the voice results
+        if: always()
+        run: |
+          git config user.name "Pranav Gudise"
+          git config user.email "273664482+pg2342-hub@users.noreply.github.com"
+          git add runs/voice runs/logs docs/data
+          git commit -m "Record the voice loop eval" || echo "nothing to commit"
+          git pull --rebase origin main
+          git push

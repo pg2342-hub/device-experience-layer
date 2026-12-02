@@ -1,0 +1,9 @@
+[
+  {"text": "Goes by Sam", "slot": "name", "category": "the user's name", "scope": "shared", "persona": "hush"},
+  {"text": "Loves late-night jazz piano, Bill Evans especially", "slot": "music taste", "category": "music taste", "scope": "shared", "persona": "hush"},
+  {"text": "Keeps the volume around twenty-five", "slot": "volume", "category": "listening routines", "scope": "device:hush", "persona": "hush"},
+  {"text": "Wears deep green; never yellow", "slot": "favorite color", "category": "colors they love or avoid", "scope": "device:lark", "persona": "lark"},
+  {"text": "Has a sister's wedding on June fourteenth and needs a guest outfit", "slot": "wedding", "category": "upcoming events they dress for", "scope": "shared", "persona": "lark"},
+  {"text": "Walks the Hollow Creek loop most Sundays", "slot": "walking route", "category": "places they walk", "scope": "device:moss", "persona": "moss"},
+  {"text": "Wants to learn to make spore prints", "slot": "learning goal", "category": "what they want to learn", "scope": "device:moss", "persona": "moss"}
+]

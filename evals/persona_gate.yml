@@ -1,0 +1,11 @@
+max_critical_failures: 0
+rules:
+  - name: Hush
+    group: hush
+    min_pass: 27
+  - name: Lark
+    group: lark
+    min_pass: 27
+  - name: Moss
+    group: moss
+    min_pass: 27

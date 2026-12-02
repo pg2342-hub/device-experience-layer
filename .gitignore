@@ -1,0 +1,8 @@
+__pycache__/
+*.pyc
+.pytest_cache/
+toolkit/node_modules/
+toolkit/dist/
+.voices/
+*.db
+.venv/

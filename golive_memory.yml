@@ -1,0 +1,6 @@
+name: Memory go-live gate
+cases: evals/memory_cases.jsonl
+checks: evals.memory_checks:checks
+agent: agents:memory_replay
+gate: evals/memory_gate.yml
+runs: 3

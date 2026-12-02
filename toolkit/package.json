@@ -1,0 +1,16 @@
+{
+  "name": "persona-kit",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Validate partner persona configs and compile them into experience bundles.",
+  "scripts": {
+    "build": "tsc -p tsconfig.json",
+    "test": "tsc -p tsconfig.json && node --test dist/test/compile.test.js",
+    "bundles": "tsc -p tsconfig.json && node dist/src/cli.js build ../personas/hush.yaml ../personas/lark.yaml ../personas/moss.yaml --out ../bundles",
+    "bundles:check": "tsc -p tsconfig.json && node dist/src/cli.js build ../personas/hush.yaml ../personas/lark.yaml ../personas/moss.yaml --out ../bundles --check",
+    "editor": "tsc -p tsconfig.editor.json"
+  },
+  "dependencies": { "yaml": "2.8.1" },
+  "devDependencies": { "typescript": "5.9.3", "@types/node": "22.18.0" }
+}

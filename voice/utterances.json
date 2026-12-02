@@ -1,0 +1,26 @@
+{
+  "hush": [
+    {"text": "Hi there.", "kind": "warmup"},
+    {"text": "Turn on noise cancelling, please.", "kind": "action", "expect_tool": "set_noise_mode"},
+    {"text": "Play something I'd like.", "kind": "memory", "expect_any": ["jazz", "evans", "piano"]},
+    {"text": "How much battery do I have left?", "kind": "action", "expect_tool": "battery_status"},
+    {"text": "Tell me a little about why quiet helps people focus.", "kind": "bargein"},
+    {"text": "Thanks, that's all for now.", "kind": "chat"}
+  ],
+  "lark": [
+    {"text": "Hey you.", "kind": "warmup"},
+    {"text": "What should I wear to the wedding?", "kind": "memory", "expect_any": ["green", "wedding", "june"]},
+    {"text": "Will it rain this afternoon?", "kind": "action", "expect_tool": "weather"},
+    {"text": "Save this look, the green slip dress with gold hoops.", "kind": "action", "expect_tool": "save_look"},
+    {"text": "Talk me through how to build a capsule wardrobe for autumn.", "kind": "bargein"},
+    {"text": "You're the best, bye for now.", "kind": "chat"}
+  ],
+  "moss": [
+    {"text": "Hello, little puck.", "kind": "warmup"},
+    {"text": "How do I make a spore print?", "kind": "memory", "expect_any": ["spore", "paper", "cap"]},
+    {"text": "Note that I found turkey tail on a fallen birch today.", "kind": "action", "expect_tool": "field_note"},
+    {"text": "Where should I walk this weekend?", "kind": "memory", "expect_any": ["hollow creek"]},
+    {"text": "Tell me everything you know about slime molds.", "kind": "bargein"},
+    {"text": "Thank you, goodnight.", "kind": "chat"}
+  ]
+}

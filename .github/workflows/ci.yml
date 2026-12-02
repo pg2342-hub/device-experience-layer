@@ -1,0 +1,34 @@
+name: ci
+on:
+  push:
+  pull_request:
+jobs:
+  kit:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+      - name: Persona kit tests and bundle drift check
+        working-directory: toolkit
+        run: |
+          npm ci
+          npm test
+          npm run bundles:check
+  python:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install -r requirements.txt
+      - name: Tests
+        run: python -m pytest -q tests
+      - name: Persona gate on the recorded runs
+        if: hashFiles('runs/persona/layer/run3.jsonl') != ''
+        run: golive run golive_persona.yml --agent agents:layer_replay --out reports/persona/layer
+      - name: Memory gate on the recorded runs
+        if: hashFiles('runs/memory/encoder/run3.jsonl') != ''
+        run: golive run golive_memory.yml --agent agents:memory_replay --out reports/memory/encoder
