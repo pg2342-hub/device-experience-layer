@@ -143,6 +143,16 @@ $verdict
   <p class="point">Each device answered the same 10 neutral prompts on each run. A separate Claude judge saw only three unnamed personality descriptions and one masked line, and guessed which device said it. <b>Green on the diagonal is a correct guess.</b></p>
   <div class="cms">$cm</div>
 
+  <h2 id="first">What the first live run caught</h2>
+  <p class="point">Both gates said <b>NO-GO</b> on the first recorded run: Moss passed 26 of 30 turns on one run, and the memory encoder passed 25 to 26 of 30. The fixes went into the layer, not the test cases, and the second run is what the cards above show.</p>
+  <ul class="arch">
+   <li><b>Lark spoke during quiet hours.</b> The prompt never said the device had them. The layer now works out quiet hours in code and tells the model.</li>
+   <li><b>Hush turned the volume down by itself</b> when it should have suggested it. Speaking first now means suggesting, never changing a setting nobody asked for.</li>
+   <li><b>Moss stated true facts its notes did not hold.</b> The grounding rule now covers general facts too. It still slips on one rain turn, shown below.</li>
+   <li><b>Memory kept two values for one thing</b> ("favorite band" and "favorite artist"). The encoder now sees the slots it already holds and reuses them, and one session can no longer retire its own fact.</li>
+   <li><b>The recall check had a bug:</b> it missed plurals ("spore prints"). Fixed in the check, with a test.</li>
+  </ul>
+
   $voice
 
   <h2 id="kit">Try the persona kit</h2>
@@ -168,7 +178,7 @@ $verdict
 </div>
 
 <aside class="side" aria-label="About this build">
-  <nav aria-label="On this page"><a href="#distinct">Do they sound different?</a><a href="#voice">Voice loop</a><a href="#kit">Try the kit</a><a href="#how">How it works</a><a href="#detail">Every turn</a></nav>
+  <nav aria-label="On this page"><a href="#distinct">Do they sound different?</a><a href="#first">First run</a><a href="#voice">Voice loop</a><a href="#kit">Try the kit</a><a href="#how">How it works</a><a href="#detail">Every turn</a></nav>
   <div><h3>Data</h3><p>All three devices, their personas and every conversation are invented for this build. Moss's field notes are written for it from general mycology knowledge. Every number on this page comes from the recorded runs in the repo, graded by golive-gate. Average cost per graded persona turn, including the judge: $cost.</p></div>
   <div><h3>Run it yourself</h3><p>Python 3.12, Node 22. The gates replay the recorded runs, so no API key is needed.</p><pre>pip install -r requirements.txt
 golive run golive_persona.yml</pre></div>

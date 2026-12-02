@@ -222,8 +222,11 @@ def summarize(rows: list[dict]) -> dict:
 
 
 def _close(said: str, heard: str | None) -> bool:
-    w = lambda s: set("".join(c for c in s.lower() if c.isalnum() or c == " ").split())  # noqa: E731
-    return bool(heard) and len(w(said) & w(heard)) >= 0.7 * len(w(said))
+    """Heard right: the letters match closely, ignoring spaces and punctuation ('goodnight' is 'good night')."""
+    from difflib import SequenceMatcher
+
+    flat = lambda s: "".join(c for c in s.lower() if c.isalnum())  # noqa: E731
+    return bool(heard) and SequenceMatcher(None, flat(said), flat(heard)).ratio() >= 0.85
 
 
 async def main() -> None:

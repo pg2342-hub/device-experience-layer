@@ -22,7 +22,7 @@
     "speech_rule_pass": "12/12",
     "tool_ok": "4/5",
     "memory_ok": "4/4",
-    "transcribed_right": "13/15"
+    "transcribed_right": "14/15"
   },
   "by_persona": {
     "hush": {
@@ -86,7 +86,7 @@
       "speech_rule_pass": "4/4",
       "tool_ok": "1/1",
       "memory_ok": "2/2",
-      "transcribed_right": "4/5"
+      "transcribed_right": "5/5"
     }
   }
 }

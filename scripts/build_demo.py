@@ -160,12 +160,11 @@ def main() -> None:
             f'<div><b>{e(vo.get("transcribed_right", ""))}</b><span>caller turns transcribed right</span></div></div>'
             '<div class="scroll"><table class="t"><thead><tr><th>Median per turn</th>' + "".join(f"<th>Whisper {e(m)}</th>" for m in models) + '<th>What runs</th></tr></thead><tbody>'
             f'<tr><td>Pause the caller hears</td>{row("gap_p50_s")}<td>End of speech to first device audio, measured by the caller</td></tr>'
-            f'<tr><td>End of turn</td>{stage("eou_s")}<td>Silero VAD hears silence, then Whisper transcribes</td></tr>'
-            f'<tr><td>Transcription</td>{stage("stt_s")}<td>faster-whisper on the runner CPU (part of end of turn)</td></tr>'
+            f'<tr><td>Transcription</td>{stage("stt_s")}<td>faster-whisper on the runner CPU, after Silero VAD hears silence</td></tr>'
             f'<tr><td>Memory recall</td>{stage("recall_s")}<td>Hybrid search over the memories this device may see</td></tr>'
             f'<tr><td>First token</td>{stage("llm_ttft_s")}<td>Claude at low effort, system prompt cached</td></tr>'
             f'<tr><td>First audio</td>{stage("tts_ttfb_s")}<td>Piper speaks the first sentence</td></tr>'
-            f'<tr><td>Heard right</td>{txt("transcribed_right")}<td>Caller lines Whisper got right (70% of words or more)</td></tr>'
+            f'<tr><td>Heard right</td>{txt("transcribed_right")}<td>Caller lines Whisper got right (85% of letters or more, ignoring spaces)</td></tr>'
             f'<tr><td>Speech rules</td>{txt("speech_rule_pass")}<td>Spoken replies inside the persona rules</td></tr>'
             f'</tbody></table></div><p class="note">Device actions called when asked: {e(vo.get("tool_ok", ""))}. Memory used when the turn called for it: {e(vo.get("memory_ok", ""))}.</p>')
 
